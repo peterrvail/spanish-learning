@@ -136,12 +136,22 @@ def explain(answer, target):
             "typed_noun": typed_noun, "target_article": article, "target_noun": noun}
 
 
-def error_tag(parts):
-    """The error tag for a wrong article on the right noun (el for la, or the
-    reverse; a missing or indefinite article is a plain 'article' slip), else None."""
+def error_tag(parts, path=GRAMMAR_FILE):
+    """The error tag for a wrong article on the right noun, else None.
+
+    el for la (or the reverse) is gender_agreement. A missing or indefinite
+    article is a plain 'article' slip. So is "la agua": agua is feminine, so
+    la is not a gender mistake but the rule that feminine nouns starting with
+    a stressed a- take el, which the rules file marks with "tag": "article"."""
     if parts["noun"] not in ("ok", "accent") or parts["article"] == "ok":
         return None
-    return GENDER_TAG if parts["typed_article"] in ARTICLES else "article"
+    if parts["typed_article"] not in ARTICLES:
+        return "article"
+    head = head_noun(parts["target_noun"])
+    for group in load(path)["exceptions"]:
+        if group.get("tag") and head and fold(head) in {fold(w) for w in group["words"]}:
+            return group["tag"]
+    return GENDER_TAG
 
 
 def feedback_lines(parts, multiple_choice=False):

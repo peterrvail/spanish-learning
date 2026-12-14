@@ -25,7 +25,9 @@ _SYSTEM = """You grade one answer in a Spanish drill for an adult B1-B2 learner.
 
 You get the exercise prompt (usually an English sentence to translate, sometimes naming the grammar point), the model answer, notes on the exercise, and the learner's answer.
 
-Mark the answer correct when it is natural, grammatical Spanish that means the same thing as the model answer AND uses the grammar the exercise is practicing (for example: an imperfect drill needs the imperfect, a pluscuamperfecto drill needs había + participle, an "ir + gerundio" drill needs that construction). Accept normal variation: pronoun placement (te quería pedir / quería pedirte), dropped or added subject pronouns, synonyms, word order, Spain vs. Latin American usage. Ignore missing accents and punctuation.
+Mark the answer correct when it is natural, grammatical Spanish that means the same thing as the model answer AND uses the grammar the exercise is practicing (for example: an imperfect drill needs the imperfect, a pluscuamperfecto drill needs había + participle, an "ir + gerundio" drill needs that construction). Accept normal variation: pronoun placement (te quería pedir / quería pedirte), dropped or added subject pronouns, synonyms, word order, Spain vs. Latin American usage. Ignore punctuation and capital letters.
+
+Accents are checked separately, so do not let them affect `correct`: judge the answer as if every accent and tilde were right. Then put in `corrected` the learner's answer with ONLY its accents, tildes and diaeresis (á é í ó ú ñ ü) fixed: the same words in the same order, nothing reworded. If the accents were all right, `corrected` is the answer unchanged.
 
 Mark it incorrect for a wrong tense or mood, broken agreement, a wrong or missing word that changes the meaning, or avoiding the target grammar.
 
@@ -35,9 +37,10 @@ _SCHEMA = {
     "type": "object",
     "properties": {
         "correct": {"type": "boolean"},
+        "corrected": {"type": "string"},
         "feedback": {"type": "string"},
     },
-    "required": ["correct", "feedback"],
+    "required": ["correct", "corrected", "feedback"],
     "additionalProperties": False,
 }
 
@@ -54,11 +57,31 @@ def eligible(item):
     return not item.get("choices") and is_sentence
 
 
+def _plain(text):
+    """Lowercase, punctuation dropped, single-spaced; accents kept."""
+    return " ".join(re.sub(r"[¿?¡!.,;:]", " ", text.lower()).split())
+
+
+def accent_fix(answer, corrected):
+    """`corrected` when it differs from `answer` only in accents/tildes (and
+    capitals or punctuation), else None. The judge is asked for exactly that;
+    a "correction" that rewords anything is not trusted, because then it says
+    nothing about the accents."""
+    if not isinstance(corrected, str) or not corrected.strip():
+        return None
+    a, c = _plain(answer), _plain(corrected)
+    same_letters = "".join(ch for ch in unicodedata.normalize("NFD", a) if unicodedata.category(ch) != "Mn") == \
+        "".join(ch for ch in unicodedata.normalize("NFD", c) if unicodedata.category(ch) != "Mn")
+    return corrected.strip() if same_letters and a != c else None
+
+
 def judge(client, item, answer):
     """Ask Claude whether `answer` is a correct alternative to the model
-    answer. Returns {"correct": bool, "feedback": str}, or None when no
-    verdict could be had (API error, refusal, truncation) - the caller then
-    keeps the exact-match verdict."""
+    answer. Returns {"correct": bool, "feedback": str, "accent_fix": str|None},
+    or None when no verdict could be had (API error, refusal, truncation) - the
+    caller then keeps the exact-match verdict. `accent_fix` is the answer with
+    its accents fixed when only those were wrong: the same rule the exact
+    match applies (a missing accent is a miss), so the two paths agree."""
     user = (
         f"Exercise prompt: {item['prompt']}\n"
         f"Exercise type: {item.get('exercise_type', '')}\n"
@@ -84,7 +107,8 @@ def judge(client, item, answer):
     text = next((b.text for b in response.content if b.type == "text"), None)
     try:
         verdict = json.loads(text)
-        return {"correct": bool(verdict["correct"]), "feedback": str(verdict.get("feedback", "")).strip()}
+        return {"correct": bool(verdict["correct"]), "feedback": str(verdict.get("feedback", "")).strip(),
+                "accent_fix": accent_fix(answer, verdict.get("corrected"))}
     except (TypeError, ValueError, KeyError):
         return None
 
