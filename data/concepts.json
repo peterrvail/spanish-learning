@@ -134,6 +134,50 @@
       ]
     },
     {
+      "id": "subjuntivo_imperfecto",
+      "label": "Subjuntivo imperfecto (quería que vinieras)",
+      "kind": "grammar",
+      "modules": [
+        "subj_imperfecto"
+      ],
+      "exercise_type_prefixes": [
+        "subj_imperfecto_"
+      ]
+    },
+    {
+      "id": "estilo_indirecto",
+      "label": "Estilo indirecto (dijo que…)",
+      "kind": "grammar",
+      "modules": [
+        "estilo_indirecto"
+      ],
+      "exercise_type_prefixes": [
+        "estilo_indirecto_"
+      ]
+    },
+    {
+      "id": "conectores",
+      "label": "Conectores (sin embargo, aunque, ya que)",
+      "kind": "grammar",
+      "modules": [
+        "conectores"
+      ],
+      "exercise_type_prefixes": [
+        "conectores_"
+      ]
+    },
+    {
+      "id": "pasiva_ser",
+      "label": "Pasiva con ser (fue construido por)",
+      "kind": "grammar",
+      "modules": [
+        "pasiva_ser"
+      ],
+      "exercise_type_prefixes": [
+        "pasiva_ser_"
+      ]
+    },
+    {
       "id": "si_hipotetico",
       "label": "Si + hipótesis",
       "kind": "grammar",

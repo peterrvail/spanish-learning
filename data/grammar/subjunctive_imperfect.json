@@ -1,0 +1,434 @@
+{
+  "subjunctive_imperfect": {
+    "source": "claude-draft: written for the app, not from the lessons; check it against your tutor's explanations. The past (imperfect) subjunctive outside si-clauses, which have their own module.",
+    "overview": "El imperfecto de subjuntivo es el \"gemelo\" pasado del presente de subjuntivo. Se usa cuando el verbo principal está en pasado o en condicional (quería que vinieras, me pidió que lo hiciera, me gustaría que esperaras) y también en tres casos fijos: ojalá + imperfecto (un deseo poco probable), como si (comparación irreal) y aunque + imperfecto (una concesión hipotética). Se forma con la tercera persona del plural del pretérito: quitas -ron y añades -ra, -ras, -ra, -ramos (con tilde: viniéramos), -ran. Las formas en -se (viniese, tuviese) significan lo mismo. Las frases con si (si tuviera dinero…) tienen su propio módulo.",
+    "uses": [
+      {
+        "name": "Forma",
+        "description": "Pretérito de ellos − ron + ra/ras/ra/ramos/ran. Los irregulares conservan la raíz del pretérito: tuvieron → tuviera, fueron → fuera (ser e ir), dijeron → dijera, hicieron → hiciera, pudieron → pudiera. Con nosotros lleva tilde: viniéramos, tuviéramos.",
+        "examples": [
+          {
+            "spanish": "Quería que vinieras a la cena.",
+            "english": "I wanted you to come to dinner."
+          }
+        ]
+      },
+      {
+        "name": "Deseos, peticiones y consejos en pasado",
+        "description": "Verbo de influencia en pasado + que + imperfecto de subjuntivo: quería que, pidió que, esperaba que, aconsejó que, no permitió que.",
+        "examples": [
+          {
+            "spanish": "Mi madre quería que yo estudiara medicina.",
+            "english": "My mother wanted me to study medicine."
+          }
+        ]
+      },
+      {
+        "name": "Sentimientos, duda y negación en pasado",
+        "description": "Me alegré de que, era una lástima que, dudaba que, no creía que + imperfecto de subjuntivo.",
+        "examples": [
+          {
+            "spanish": "No creía que él tuviera tanto dinero.",
+            "english": "I didn't believe he had that much money."
+          }
+        ]
+      },
+      {
+        "name": "Ojalá",
+        "description": "Ojalá + imperfecto de subjuntivo expresa un deseo poco probable o imposible ahora. Ojalá + presente de subjuntivo (ojalá tenga) es un deseo posible.",
+        "examples": [
+          {
+            "spanish": "Ojalá tuviera más tiempo libre.",
+            "english": "I wish I had more free time."
+          }
+        ]
+      },
+      {
+        "name": "Como si",
+        "description": "Como si siempre lleva imperfecto de subjuntivo (o pluscuamperfecto si se habla del pasado): una comparación irreal.",
+        "examples": [
+          {
+            "spanish": "Habla como si fuera el dueño.",
+            "english": "He talks as if he were the owner."
+          }
+        ]
+      },
+      {
+        "name": "Aunque",
+        "description": "Aunque + indicativo = un hecho (aunque llovía, salimos). Aunque + imperfecto de subjuntivo = una hipótesis poco probable (aunque lloviera, saldríamos).",
+        "examples": [
+          {
+            "spanish": "Aunque tuviera mucho dinero, no compraría un yate.",
+            "english": "Even if I had a lot of money, I wouldn't buy a yacht."
+          }
+        ]
+      },
+      {
+        "name": "Buscaba algo que no sabía si existía",
+        "description": "Un antecedente no específico o inexistente pide subjuntivo: buscaba un hotel que estuviera cerca del mar; no había nadie que pudiera explicarlo.",
+        "examples": [
+          {
+            "spanish": "Buscaba un hotel que estuviera cerca del mar.",
+            "english": "I was looking for a hotel that was near the sea."
+          }
+        ]
+      },
+      {
+        "name": "Quisiera: la cortesía",
+        "description": "Quisiera, pudiera y similares suavizan una petición: quisiera pedirle un favor.",
+        "examples": [
+          {
+            "spanish": "Quisiera pedirle un favor.",
+            "english": "I would like to ask you a favour."
+          }
+        ]
+      }
+    ],
+    "instructions": {
+      "fill_in": "Completa con el imperfecto de subjuntivo"
+    },
+    "fill_in": [
+      {
+        "sentence": "Mi madre quería que yo ___ (venir) a la cena.",
+        "answer": "viniera",
+        "english": "My mother wanted me to come to dinner.",
+        "also_accepted": [
+          "viniese"
+        ]
+      },
+      {
+        "sentence": "El profesor nos pidió que ___ (escribir) un ensayo.",
+        "answer": "escribiéramos",
+        "english": "The teacher asked us to write an essay.",
+        "also_accepted": [
+          "escribiésemos"
+        ],
+        "note": "Con nosotros lleva tilde."
+      },
+      {
+        "sentence": "Esperaba que tú ___ (poder) ayudarme con la mudanza.",
+        "answer": "pudieras",
+        "english": "I hoped you could help me with the move.",
+        "also_accepted": [
+          "pudieses"
+        ]
+      },
+      {
+        "sentence": "No creía que él ___ (tener) tanto dinero.",
+        "answer": "tuviera",
+        "english": "I didn't believe he had that much money.",
+        "also_accepted": [
+          "tuviese"
+        ]
+      },
+      {
+        "sentence": "Dudaba que ellos ___ (saber) la verdad.",
+        "answer": "supieran",
+        "english": "I doubted they knew the truth.",
+        "also_accepted": [
+          "supiesen"
+        ]
+      },
+      {
+        "sentence": "Ojalá yo ___ (tener) más tiempo libre.",
+        "answer": "tuviera",
+        "english": "I wish I had more free time.",
+        "also_accepted": [
+          "tuviese"
+        ],
+        "note": "Ojalá + imperfecto = un deseo poco probable."
+      },
+      {
+        "sentence": "Ojalá mis padres ___ (vivir) más cerca de nosotros.",
+        "answer": "vivieran",
+        "english": "I wish my parents lived closer to us.",
+        "also_accepted": [
+          "viviesen"
+        ]
+      },
+      {
+        "sentence": "Habla como si ___ (ser) el dueño del restaurante.",
+        "answer": "fuera",
+        "english": "He talks as if he were the owner of the restaurant.",
+        "also_accepted": [
+          "fuese"
+        ],
+        "note": "Como si siempre lleva imperfecto de subjuntivo."
+      },
+      {
+        "sentence": "Se comportaba como si no nos ___ (conocer).",
+        "answer": "conociera",
+        "english": "He behaved as if he didn't know us.",
+        "also_accepted": [
+          "conociese"
+        ]
+      },
+      {
+        "sentence": "Aunque yo ___ (tener) mucho dinero, nunca compraría un yate.",
+        "answer": "tuviera",
+        "english": "Even if I had a lot of money, I would never buy a yacht.",
+        "also_accepted": [
+          "tuviese"
+        ],
+        "note": "Aunque + imperfecto de subjuntivo = hipótesis."
+      },
+      {
+        "sentence": "Me alegré de que tú ___ (venir) a mi fiesta.",
+        "answer": "vinieras",
+        "english": "I was glad you came to my party.",
+        "also_accepted": [
+          "vinieses"
+        ]
+      },
+      {
+        "sentence": "Era importante que todos ___ (llegar) a tiempo.",
+        "answer": "llegaran",
+        "english": "It was important that everyone arrive on time.",
+        "also_accepted": [
+          "llegasen"
+        ]
+      },
+      {
+        "sentence": "Mi jefe no permitió que nosotros ___ (salir) temprano.",
+        "answer": "saliéramos",
+        "english": "My boss didn't let us leave early.",
+        "also_accepted": [
+          "saliésemos"
+        ],
+        "note": "Con nosotros lleva tilde."
+      },
+      {
+        "sentence": "Te llamé para que ___ (saber) la noticia antes que nadie.",
+        "answer": "supieras",
+        "english": "I called you so that you would know the news before anyone else.",
+        "also_accepted": [
+          "supieses"
+        ]
+      },
+      {
+        "sentence": "Preferiría que ustedes ___ (esperar) fuera.",
+        "answer": "esperaran",
+        "english": "I would prefer that you (all) wait outside.",
+        "also_accepted": [
+          "esperasen"
+        ]
+      },
+      {
+        "sentence": "Nos aconsejó que ___ (comprar) los billetes con tiempo.",
+        "answer": "compráramos",
+        "english": "He advised us to buy the tickets early.",
+        "also_accepted": [
+          "comprásemos"
+        ],
+        "note": "Con nosotros lleva tilde."
+      },
+      {
+        "sentence": "Ella quería que nosotros le ___ (decir) la verdad.",
+        "answer": "dijéramos",
+        "english": "She wanted us to tell her the truth.",
+        "also_accepted": [
+          "dijésemos"
+        ],
+        "note": "Con nosotros lleva tilde."
+      },
+      {
+        "sentence": "Sin que nadie lo ___ (ver), el niño salió de la casa.",
+        "answer": "viera",
+        "english": "Without anyone seeing him, the boy left the house.",
+        "also_accepted": [
+          "viese"
+        ]
+      },
+      {
+        "sentence": "Era una lástima que no ___ (haber) más tiempo.",
+        "answer": "hubiera",
+        "english": "It was a pity there wasn't more time.",
+        "also_accepted": [
+          "hubiese"
+        ]
+      },
+      {
+        "sentence": "Me pidió que le ___ (traer) un café.",
+        "answer": "trajera",
+        "english": "He asked me to bring him a coffee.",
+        "also_accepted": [
+          "trajese"
+        ]
+      },
+      {
+        "sentence": "Quería que mi hermana ___ (ir) conmigo al concierto.",
+        "answer": "fuera",
+        "english": "I wanted my sister to go with me to the concert.",
+        "also_accepted": [
+          "fuese"
+        ]
+      },
+      {
+        "sentence": "No había nadie que ___ (poder) explicarlo.",
+        "answer": "pudiera",
+        "english": "There was nobody who could explain it.",
+        "also_accepted": [
+          "pudiese"
+        ],
+        "note": "Un antecedente inexistente pide subjuntivo."
+      },
+      {
+        "sentence": "Buscaba un hotel que ___ (estar) cerca del mar.",
+        "answer": "estuviera",
+        "english": "I was looking for a hotel that was near the sea.",
+        "also_accepted": [
+          "estuviese"
+        ]
+      },
+      {
+        "sentence": "El médico me recomendó que ___ (dormir) más.",
+        "answer": "durmiera",
+        "english": "The doctor recommended that I sleep more.",
+        "also_accepted": [
+          "durmiese"
+        ]
+      }
+    ],
+    "translate": [
+      {
+        "english": "I wanted you to come to the party.",
+        "spanish": "Quería que vinieras a la fiesta.",
+        "also_accepted": [
+          "Quería que vinieses a la fiesta."
+        ]
+      },
+      {
+        "english": "She asked me to help her.",
+        "spanish": "Me pidió que la ayudara.",
+        "also_accepted": [
+          "Me pidió que la ayudase.",
+          "Me pidió que le ayudara.",
+          "Me pidió que le ayudase."
+        ]
+      },
+      {
+        "english": "I wish I could travel more.",
+        "spanish": "Ojalá pudiera viajar más.",
+        "also_accepted": [
+          "Ojalá pudiese viajar más."
+        ]
+      },
+      {
+        "english": "He acted as if nothing had happened.",
+        "spanish": "Actuó como si no hubiera pasado nada.",
+        "also_accepted": [
+          "Actuó como si no hubiese pasado nada."
+        ]
+      },
+      {
+        "english": "They didn't think it was possible.",
+        "spanish": "No creían que fuera posible.",
+        "also_accepted": [
+          "No creían que fuese posible.",
+          "No pensaban que fuera posible.",
+          "No pensaban que fuese posible."
+        ]
+      },
+      {
+        "english": "It was necessary for us to leave early.",
+        "spanish": "Era necesario que saliéramos temprano.",
+        "also_accepted": [
+          "Era necesario que saliésemos temprano."
+        ]
+      },
+      {
+        "english": "Even if it rained, we would go out.",
+        "spanish": "Aunque lloviera, saldríamos.",
+        "also_accepted": [
+          "Aunque lloviese, saldríamos."
+        ]
+      },
+      {
+        "english": "I was looking for someone who spoke French.",
+        "spanish": "Buscaba a alguien que hablara francés.",
+        "also_accepted": [
+          "Buscaba a alguien que hablase francés.",
+          "Buscaba alguien que hablara francés."
+        ]
+      },
+      {
+        "english": "I would like you to wait here.",
+        "spanish": "Me gustaría que esperaras aquí.",
+        "also_accepted": [
+          "Me gustaría que esperases aquí.",
+          "Quisiera que esperaras aquí."
+        ]
+      },
+      {
+        "english": "The teacher told us to be quiet.",
+        "spanish": "La profesora nos dijo que nos calláramos.",
+        "also_accepted": [
+          "La profesora nos dijo que nos callásemos.",
+          "El profesor nos dijo que nos calláramos.",
+          "El profesor nos dijo que nos callásemos."
+        ]
+      }
+    ],
+    "correct": [
+      {
+        "wrong": "Quería que vienes a la fiesta.",
+        "right": "Quería que vinieras a la fiesta.",
+        "why": "Después de un verbo de deseo en pasado (quería que), el verbo siguiente va en imperfecto de subjuntivo, no en presente de indicativo.",
+        "also_accepted": [
+          "Quería que vinieses a la fiesta."
+        ]
+      },
+      {
+        "wrong": "Ojalá yo tenía más tiempo libre.",
+        "right": "Ojalá yo tuviera más tiempo libre.",
+        "why": "Ojalá siempre lleva subjuntivo, nunca indicativo: tuviera para un deseo poco probable.",
+        "also_accepted": [
+          "Ojalá yo tuviese más tiempo libre.",
+          "Ojalá tuviera más tiempo libre."
+        ]
+      },
+      {
+        "wrong": "Habla como si es el jefe.",
+        "right": "Habla como si fuera el jefe.",
+        "why": "Como si pide imperfecto de subjuntivo (una comparación irreal), aunque el verbo principal esté en presente.",
+        "also_accepted": [
+          "Habla como si fuese el jefe."
+        ]
+      },
+      {
+        "wrong": "Dudaba que estuvo en casa.",
+        "right": "Dudaba que estuviera en casa.",
+        "why": "La duda en pasado lleva imperfecto de subjuntivo, no pretérito.",
+        "also_accepted": [
+          "Dudaba que estuviese en casa."
+        ]
+      },
+      {
+        "wrong": "Me pidió que le ayudé.",
+        "right": "Me pidió que le ayudara.",
+        "why": "Una petición es un verbo de influencia: el verbo de la cláusula con que va en subjuntivo, aquí en imperfecto porque pidió está en pasado.",
+        "also_accepted": [
+          "Me pidió que le ayudase.",
+          "Me pidió que lo ayudara.",
+          "Me pidió que lo ayudase."
+        ]
+      },
+      {
+        "wrong": "Era necesario que salimos temprano.",
+        "right": "Era necesario que saliéramos temprano.",
+        "why": "Las expresiones impersonales de necesidad (era necesario que) piden subjuntivo; en pasado, imperfecto. Con nosotros lleva tilde: saliéramos.",
+        "also_accepted": [
+          "Era necesario que saliésemos temprano."
+        ]
+      },
+      {
+        "wrong": "Esperaba que vendrás a la reunión.",
+        "right": "Esperaba que vinieras a la reunión.",
+        "why": "Esperar que + subjuntivo; el verbo principal está en pasado (esperaba), así que se usa el imperfecto de subjuntivo, no el futuro.",
+        "also_accepted": [
+          "Esperaba que vinieses a la reunión."
+        ]
+      }
+    ]
+  }
+}

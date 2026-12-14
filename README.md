@@ -154,6 +154,10 @@ Every button in the app's menu, grouped by menu section (source: `DRILL_CATEGORI
 - `!drill cond_perfecto` — 🕰️ Habría / debería haber
 - `!drill si_hipotetico` — 💭 Si + hipótesis
 - `!drill cognados` — 🔤 Cognados (-ción, -mente, -dad…)
+- `!drill subj_imperfecto` — 🌙 Subjuntivo imperfecto (quería que vinieras)
+- `!drill estilo_indirecto` — 💬 Estilo indirecto (dijo que…)
+- `!drill conectores` — 🔗 Conectores (sin embargo, aunque, ya que)
+- `!drill pasiva_ser` — 📰 Pasiva con ser (fue construido por)
 
 **🎧 Escuchar**
 
@@ -177,6 +181,7 @@ Every button in the app's menu, grouped by menu section (source: `DRILL_CATEGORI
   - `!drill cond_perfecto` — habría / debería haber / podría haber + participle. LT 43, 55
   - `!drill si_hipotetico` — si clauses: real, hypothetical (si tuviera… viajaría) and impossible past. LT 78
   - `!drill cognados` — English → Spanish suffix rules (-ción, -mente, -dad…) and false friends. LT 2–5, 12
+  - B1 → B2 topics beyond the 90 Language Transfer tracks (no LT tracks mapped; drafts written for the app, check them against your tutor): `!drill subj_imperfecto` — the past subjunctive outside si-clauses (quería que vinieras, pidió que me ayudara, ojalá tuviera, como si fuera, aunque lloviera; -ra and -se forms both accepted); `!drill estilo_indirecto` — reported speech (tense backshift, orders → subjunctive, si and interrogative questions, aquí → allí); `!drill conectores` — connectors by function and mood (sin embargo, ya que, por lo tanto, a menos que, para que…); `!drill pasiva_ser` — ser + participle agreeing with the subject, irregular participles (roto, escrito, hecho, resuelto…)
 - `!drill ser_estar` — Ser, estar or hay in context, including adjectives that change meaning (ser listo / estar listo)
 - `!lt` — 🎧 Language Transfer tracker: the free 90-track Complete Spanish course mapped to your lessons (`data/external/language_transfer.json`). Tick tracks as you listen (saved to `data/progress/lt_progress.json`, so it survives restarts); 🆕 marks topics your lessons haven't covered yet. Every Repaso screen also lists the tracks that explain its grammar.
 - `!drill estar_gerundio` — Gerunds (regular + the o→u, i→y, e→i irregulars) and estar + gerundio in present, future and four pasts: imperfecto (estaba), pretérito indefinido (estuve), pretérito perfecto (he estado), pluscuamperfecto (había estado)
@@ -210,7 +215,7 @@ Every graded answer is logged with what you typed, and each item gets a spaced-r
   Progress then survives redeploys and is shared between your devices. The tables are created on first use.
 - **Local fallback:** without those, a SQLite file (`data/progress/progress.db`, git-ignored; override with `SPANISH_PROGRESS_DB`). On Streamlit Cloud that file is wiped on every reboot or redeploy.
 
-`python scripts/migrate_progress.py --check` tests the connection (it leaves nothing behind). To move an existing history into the hosted database, download a backup from 📈 `!progreso` and run `python scripts/migrate_progress.py <backup.json>` once with the two variables set; it merges, so running it twice is safe. 📈 `!progreso` keeps a 💾 *Copia de seguridad* download as an offline copy; restoring from a file is only offered with the local fallback. If the database can't be reached, drills keep working and the menu shows a warning that progress isn't being saved.
+`python scripts/migrate_progress.py --check` tests the connection (it leaves nothing behind). To move an existing history into the hosted database, download a backup from 📈 `!progreso` and run `python scripts/migrate_progress.py <backup.json>` once with the two variables set; it merges, so running it twice is safe. 📈 `!progreso` keeps a 💾 *Copia de seguridad* download as an offline copy; restoring from a file is only offered with the local fallback. If the database can't be reached, drills keep working and the menu shows a warning that progress isn't being saved; the answers given meanwhile are kept (also in `data/progress/unsent_writes.json`, so a redeploy of the running app doesn't lose them) and sent once it is back. A restart of the whole container still loses them.
 
 Missed items enter a Leitner queue: a miss is due again immediately, one correct answer pushes it out a day, two a week (then two weeks).
 
@@ -228,7 +233,7 @@ Missed items enter a Leitner queue: a miss is due again immediately, one correct
 
 It uses `claude-opus-5-5` at low effort, streams replies, and opts into server-side refusal fallbacks (`fallbacks: "default"`). Every message is a billed API call. Without credentials the drills work exactly as before.
 
-The same credentials turn on **Claude grading for sentence answers**: when a translation doesn't match the model answer, Claude checks whether it is still correct Spanish that uses the drilled grammar ("Te quería pedir un favor" for "Quería pedirte un favor") and explains the main error if not. That is one API call per missed sentence; single words and short forms are always graded exactly. Wrong answers also show a word-by-word comparison with the model answer (no API needed).
+The same credentials turn on **Claude grading for sentence answers**: when a translation doesn't match the model answer, Claude checks whether it is still correct Spanish that uses the drilled grammar ("Te quería pedir un favor" for "Quería pedirte un favor") and explains the main error if not. That is one API call per missed sentence; single words and short forms are always graded exactly. Accents follow the same rule with or without Claude: right Spanish with a missing accent is a yellow miss (it goes to the review queue), because an accent can change the word (hablo / habló); capitals and punctuation never matter. Subject pronouns are optional with or without Claude where the question says who the subject is ("I spoke…" accepts "Yo hablé…"; "Él hablé…" is still wrong). Wrong answers also show a word-by-word comparison with the model answer (no API needed).
 
 Entries in `data/` marked `"source": "claude-draft"` were written by Claude to fill out small drill pools, not taken from lesson materials; review them like any other content.
 

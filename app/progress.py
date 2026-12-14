@@ -140,13 +140,54 @@ RETRY_AFTER_SECONDS = 30
 _paused_until = None
 # Writes that could not reach the hosted database (answers given while it
 # was unreachable). They are sent, in order, before the next thing that does
-# get through. Kept in memory only: a restart of the app loses them.
+# get through. They are also written to a small file next to the local
+# database (data/progress/unsent_writes.json), so a reload of this module
+# (every redeploy of a running app reloads it) does not lose them. A restart
+# of the whole container still does: that file lives on its disk.
 _unsent = []
+_restored = False   # whether the file has been read into _unsent (once per load of this module)
 MAX_UNSENT = 500
+
+
+def _queue_file():
+    return os.path.join(os.path.dirname(os.path.abspath(db_path())), "unsent_writes.json")
+
+
+def _save_unsent():
+    path = _queue_file()
+    try:
+        if not _unsent:
+            if os.path.exists(path):
+                os.remove(path)
+            return
+        os.makedirs(os.path.dirname(path), exist_ok=True)
+        tmp = path + ".tmp"
+        with open(tmp, "w", encoding="utf-8") as f:
+            json.dump([[[sql, list(args)] for sql, args in write] for write in _unsent], f, ensure_ascii=False)
+        os.replace(tmp, path)  # whole file or nothing, never half a queue
+    except OSError:
+        pass  # still queued in memory; only surviving a reload is lost
+
+
+def _restore_unsent():
+    """Read a queue saved before this module was (re)loaded."""
+    global _restored
+    if _restored:
+        return
+    _restored = True
+    try:
+        with open(_queue_file(), encoding="utf-8") as f:
+            saved = json.load(f)
+        restored = [[(sql, tuple(args)) for sql, args in write] for write in saved]
+    except (OSError, ValueError, TypeError):
+        return
+    _unsent[:0] = restored  # older than anything queued since
 
 
 def unsent_count():
     """Answers and ticks waiting for the hosted database to come back."""
+    if is_hosted():
+        _restore_unsent()
     return len(_unsent)
 
 
@@ -154,6 +195,8 @@ def _run(work, fallback):
     """Run `work(store)`; on any storage failure remember why and return `fallback`."""
     global _last_error, _paused_until
     hosted = is_hosted()
+    if hosted:
+        _restore_unsent()
     if hosted and _paused_until and datetime.now() < _paused_until:
         return fallback
     try:
@@ -161,6 +204,7 @@ def _run(work, fallback):
         if hosted and _unsent:
             store.batch([statement for write in _unsent for statement in write])
             del _unsent[:]
+            _save_unsent()
         result = work(store)
     except (StoreError, OSError) as e:
         _last_error = str(e)
@@ -178,6 +222,7 @@ def _write(statements):
         return True
     if is_hosted() and len(_unsent) < MAX_UNSENT:
         _unsent.append(statements)
+        _save_unsent()
     return False
 
 

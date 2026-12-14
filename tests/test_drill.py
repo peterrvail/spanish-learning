@@ -882,7 +882,9 @@ def test_stale_helper_modules_are_reloaded():
     assert progress.due_keys is unchanged
 
 PATTERN_TRACKS = {"se": [47, 80], "relativos": [83], "cond_perfecto": [43, 55],
-                  "si_hipotetico": [78], "cognados": [2, 3, 4, 5, 12]}
+                  "si_hipotetico": [78], "cognados": [2, 3, 4, 5, 12],
+                  # B1 -> B2 topics the 90 tracks don't reach
+                  "subj_imperfecto": [], "estilo_indirecto": [], "conectores": [], "pasiva_ser": []}
 
 
 @pytest.mark.parametrize("module", list(pattern_modules.MODULES))
@@ -917,7 +919,7 @@ def test_pattern_module_is_wired_in(module, db):
     at.session_state["active_command"] = f"!repasar {module}"
     at.run()
     assert not at.exception
-    assert any("Language Transfer" in m.value for m in at.markdown)
+    assert any("Language Transfer" in m.value for m in at.markdown) == bool(PATTERN_TRACKS[module])
 
 
 def test_review_queue_keeps_alternatives_and_own_choices(db):
@@ -1526,7 +1528,10 @@ def test_reworded_answer_without_accents_is_the_same_yellow_miss_as_an_exact_one
     # Exact path: right answer, accent missing -> yellow, a miss.
     exact = _app()
     item = _sentence_drill(exact, monkeypatch, FakeGrader())
-    exact.text_input(key=f"answer_{item['id']}").set_value(sd._normalize_for_grading(item["target_form"]))
+    items = exact.session_state["drill_items"]
+    items[0] = {k: v for k, v in dict(item, target_form="Quería pedirte un favor.").items() if k != "accepted_forms"}
+    exact.run()                                                                  # (a target that has accents)
+    exact.text_input(key=f"answer_{item['id']}").set_value("queria pedirte un favor")
     next(b for b in exact.button if "Submit" in b.label).click()
     exact.run()
     assert exact.warning and not exact.success and not exact.error and exact.session_state["score"] == 0
@@ -1606,3 +1611,37 @@ def test_slash_shorthand_in_a_sentence_never_accepts_a_bare_letter():
     assert not sd.check_answer("Él es a.", target)[0] and not sd.check_answer("es a", target)[0]
     assert "Él es a." not in sd.sentence_forms("Él es trabajador/a.")
     assert sd.sentence_forms("Para ser honesto/a.")[:2] == ["Para ser honesto.", "Para ser honesta."]
+
+
+def test_unsent_writes_survive_a_reload_of_the_module(turso, monkeypatch, tmp_path):
+    import importlib
+    monkeypatch.setattr(progress, "RETRY_AFTER_SECONDS", 30)
+    monkeypatch.setattr(progress, "_unsent", [])
+    monkeypatch.setattr(progress, "_restored", True)
+    t0 = datetime(2026, 1, 1, 12)
+    progress.record_attempt(item("uno"), False, now=t0)
+    turso.fail_next = 1
+    assert progress.record_attempt(item("dos"), False, now=t0) is False
+    assert progress.set_lt_done(6) is False                                       # during the pause
+    assert progress.unsent_count() == 2 and (tmp_path / "unsent_writes.json").exists()
+    importlib.reload(progress)           # a redeploy of the running app loads a fresh copy of the module
+    try:
+        assert progress.unsent_count() == 2                                       # read back from the file
+        monkeypatch.setattr(progress, "_paused_until", None)
+        monkeypatch.setattr(progress, "RETRY_AFTER_SECONDS", 0)
+        assert progress.due_count(now=t0) == 2                                    # sent first, in order
+        assert progress.unsent_count() == 0 and not (tmp_path / "unsent_writes.json").exists()
+        assert [a["target_form"] for a in progress.export_backup()["attempts"]] == ["uno", "dos"]
+        assert progress.lt_done() == {6}
+    finally:
+        importlib.reload(progress)
+
+
+def test_a_damaged_queue_file_is_ignored(turso, monkeypatch, tmp_path):
+    monkeypatch.setattr(progress, "_unsent", [])
+    monkeypatch.setattr(progress, "_restored", False)
+    (tmp_path / "unsent_writes.json").write_text("{not json")
+    assert progress.unsent_count() == 0
+    monkeypatch.setattr(progress, "_restored", False)
+    (tmp_path / "unsent_writes.json").write_text('[[["INSERT INTO lt_done (track) VALUES (?)", [9]]]]')
+    assert progress.unsent_count() == 1 and progress.due_count() == 0 and progress.lt_done() == {9}

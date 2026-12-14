@@ -1,0 +1,296 @@
+{
+  "passive_ser": {
+    "source": "claude-draft: written for the app, not from the lessons; check it against your tutor's explanations. The passive voice with ser + participle.",
+    "overview": "La pasiva con ser pone en primer plano lo que recibe la acción: El puente fue construido por los romanos (en vez de: Los romanos construyeron el puente). Se forma con ser + participio, y el participio concuerda en género y número con el sujeto: la casa fue construida, los libros fueron escritos. El agente, si aparece, va con por. El verbo ser puede estar en cualquier tiempo (es leído, fue leído, era leído, será leído, ha sido leído, había sido leído). Se usa sobre todo en la lengua escrita, en las noticias y en la historia; al hablar es más natural la pasiva con se (se vendió la casa) o la voz activa. No la confundas con estar + participio, que describe el resultado: la puerta está cerrada. Atención a los participios irregulares: roto, escrito, hecho, abierto, resuelto, puesto, visto, dicho.",
+    "uses": [
+      {
+        "name": "Forma",
+        "description": "ser + participio (concuerda con el sujeto) + por + agente. El agente puede omitirse.",
+        "examples": [
+          {
+            "spanish": "La novela fue escrita por Cervantes.",
+            "english": "The novel was written by Cervantes."
+          }
+        ]
+      },
+      {
+        "name": "Tiempos",
+        "description": "Presente: es leído. Pretérito: fue leído. Imperfecto: era leído. Futuro: será leído. Perfecto: ha sido leído. Pluscuamperfecto: había sido leído.",
+        "examples": [
+          {
+            "spanish": "Los resultados serán publicados la próxima semana.",
+            "english": "The results will be published next week."
+          }
+        ]
+      },
+      {
+        "name": "Concordancia",
+        "description": "El participio concuerda con el sujeto de la pasiva, no con el agente: las ventanas fueron rotas por el niño.",
+        "examples": [
+          {
+            "spanish": "Las cartas fueron enviadas por correo.",
+            "english": "The letters were sent by post."
+          }
+        ]
+      },
+      {
+        "name": "Participios irregulares",
+        "description": "romper → roto, escribir → escrito, hacer → hecho, abrir → abierto, resolver → resuelto, poner → puesto, ver → visto, decir → dicho.",
+        "examples": [
+          {
+            "spanish": "El problema fue resuelto por el equipo.",
+            "english": "The problem was solved by the team."
+          }
+        ]
+      },
+      {
+        "name": "Cuándo se usa",
+        "description": "Es frecuente en noticias, textos históricos y escritos formales. En la conversación se prefiere la voz activa o la pasiva con se.",
+        "examples": [
+          {
+            "spanish": "El museo fue inaugurado por la alcaldesa en 2010.",
+            "english": "The museum was opened by the mayor in 2010."
+          }
+        ]
+      },
+      {
+        "name": "Ser + participio frente a estar + participio",
+        "description": "Ser + participio presenta la acción (la puerta fue cerrada por el portero). Estar + participio presenta el resultado (la puerta está cerrada).",
+        "examples": [
+          {
+            "spanish": "La puerta fue cerrada a las diez.",
+            "english": "The door was closed at ten o'clock."
+          }
+        ]
+      }
+    ],
+    "instructions": {
+      "fill_in": "Completa con ser + participio"
+    },
+    "fill_in": [
+      {
+        "sentence": "Don Quijote ___ (escribir) por Cervantes en 1605.",
+        "answer": "fue escrito",
+        "english": "Don Quixote was written by Cervantes in 1605."
+      },
+      {
+        "sentence": "Anoche las ventanas ___ (romper) por los niños.",
+        "answer": "fueron rotas",
+        "english": "Last night the windows were broken by the children.",
+        "note": "Romper tiene participio irregular: roto."
+      },
+      {
+        "sentence": "El puente ___ (construir) por los romanos.",
+        "answer": "fue construido",
+        "english": "The bridge was built by the Romans."
+      },
+      {
+        "sentence": "La película ___ (dirigir) por una mujer en 1995.",
+        "answer": "fue dirigida",
+        "english": "The film was directed by a woman in 1995."
+      },
+      {
+        "sentence": "Los ladrones ___ (detener) ayer por la policía.",
+        "answer": "fueron detenidos",
+        "english": "The thieves were arrested yesterday by the police."
+      },
+      {
+        "sentence": "Esta casa ___ (vender) el año pasado.",
+        "answer": "fue vendida",
+        "english": "This house was sold last year."
+      },
+      {
+        "sentence": "El problema ___ (resolver) ayer por el equipo técnico.",
+        "answer": "fue resuelto",
+        "english": "The problem was solved yesterday by the technical team.",
+        "note": "Resolver tiene participio irregular: resuelto."
+      },
+      {
+        "sentence": "Ayer las cartas ___ (enviar) por correo certificado.",
+        "answer": "fueron enviadas",
+        "english": "Yesterday the letters were sent by registered post."
+      },
+      {
+        "sentence": "El museo ___ (inaugurar) por la alcaldesa en 2010.",
+        "answer": "fue inaugurado",
+        "english": "The museum was opened by the mayor in 2010."
+      },
+      {
+        "sentence": "Todos los participantes ___ (invitar) ayer a la ceremonia.",
+        "answer": "fueron invitados",
+        "english": "All the participants were invited to the ceremony yesterday."
+      },
+      {
+        "sentence": "Este periódico ___ (leer) por millones de personas.",
+        "answer": "es leído",
+        "english": "This newspaper is read by millions of people."
+      },
+      {
+        "sentence": "Los resultados ___ (publicar) la próxima semana.",
+        "answer": "serán publicados",
+        "english": "The results will be published next week."
+      },
+      {
+        "sentence": "En aquella época, los niños ___ (castigar) con severidad.",
+        "answer": "eran castigados",
+        "english": "At that time, children were punished severely."
+      },
+      {
+        "sentence": "La ley ya ___ (aprobar) por el Congreso.",
+        "answer": "ha sido aprobada",
+        "english": "The law has already been approved by Congress.",
+        "also_accepted": [
+          "fue aprobada"
+        ]
+      },
+      {
+        "sentence": "Ayer la carta ___ (abrir) por error.",
+        "answer": "fue abierta",
+        "english": "Yesterday the letter was opened by mistake.",
+        "note": "Abrir tiene participio irregular: abierto."
+      },
+      {
+        "sentence": "La cena de anoche ___ (preparar) por mi padre.",
+        "answer": "fue preparada",
+        "english": "Last night's dinner was prepared by my father."
+      },
+      {
+        "sentence": "El cuadro ___ (pintar) por Goya en 1800.",
+        "answer": "fue pintado",
+        "english": "The painting was painted by Goya in 1800."
+      },
+      {
+        "sentence": "Anoche los documentos ___ (poner) bajo llave por el director.",
+        "answer": "fueron puestos",
+        "english": "Last night the documents were locked away by the director.",
+        "note": "Poner tiene participio irregular: puesto."
+      },
+      {
+        "sentence": "Ayer las preguntas ___ (hacer) por los periodistas.",
+        "answer": "fueron hechas",
+        "english": "Yesterday the questions were asked by the journalists.",
+        "note": "Hacer tiene participio irregular: hecho."
+      },
+      {
+        "sentence": "El acuerdo ___ (firmar) por los dos presidentes ayer.",
+        "answer": "fue firmado",
+        "english": "The agreement was signed by the two presidents yesterday."
+      },
+      {
+        "sentence": "Anoche el ladrón ___ (ver) por un vecino.",
+        "answer": "fue visto",
+        "english": "Last night the thief was seen by a neighbour.",
+        "note": "Ver tiene participio irregular: visto."
+      },
+      {
+        "sentence": "La casa ya ___ (vender) cuando llegamos.",
+        "answer": "había sido vendida",
+        "english": "The house had already been sold when we arrived."
+      }
+    ],
+    "translate": [
+      {
+        "english": "The bridge was built in 1950.",
+        "spanish": "El puente fue construido en 1950."
+      },
+      {
+        "english": "The thieves were arrested by the police.",
+        "spanish": "Los ladrones fueron detenidos por la policía.",
+        "also_accepted": [
+          "Los ladrones fueron arrestados por la policía."
+        ]
+      },
+      {
+        "english": "The letter was written by my grandmother.",
+        "spanish": "La carta fue escrita por mi abuela."
+      },
+      {
+        "english": "The windows were broken by the storm.",
+        "spanish": "Las ventanas fueron rotas por la tormenta."
+      },
+      {
+        "english": "This book is read by many students.",
+        "spanish": "Este libro es leído por muchos estudiantes.",
+        "also_accepted": [
+          "Este libro es leído por muchos alumnos."
+        ]
+      },
+      {
+        "english": "The results will be announced tomorrow.",
+        "spanish": "Los resultados serán anunciados mañana.",
+        "also_accepted": [
+          "Los resultados serán publicados mañana."
+        ]
+      },
+      {
+        "english": "The house had been sold the week before.",
+        "spanish": "La casa había sido vendida la semana anterior.",
+        "also_accepted": [
+          "La casa había sido vendida una semana antes.",
+          "La casa había sido vendida la semana antes."
+        ]
+      },
+      {
+        "english": "The questions were asked by the students.",
+        "spanish": "Las preguntas fueron hechas por los estudiantes.",
+        "also_accepted": [
+          "Las preguntas fueron hechas por los alumnos."
+        ]
+      },
+      {
+        "english": "The new law has been approved by Congress.",
+        "spanish": "La nueva ley ha sido aprobada por el Congreso."
+      },
+      {
+        "english": "The painting was stolen last night.",
+        "spanish": "El cuadro fue robado anoche.",
+        "also_accepted": [
+          "La pintura fue robada anoche.",
+          "El cuadro fue robado ayer por la noche."
+        ]
+      }
+    ],
+    "correct": [
+      {
+        "wrong": "La casa fue construido por mi abuelo.",
+        "right": "La casa fue construida por mi abuelo.",
+        "why": "El participio concuerda en género y número con el sujeto: casa → construida."
+      },
+      {
+        "wrong": "Los libros fue escritos por Borges.",
+        "right": "Los libros fueron escritos por Borges.",
+        "why": "El verbo ser también concuerda con el sujeto plural: libros → fueron."
+      },
+      {
+        "wrong": "La ventana fue rompida por el niño.",
+        "right": "La ventana fue rota por el niño.",
+        "why": "Romper tiene un participio irregular: roto (no rompido)."
+      },
+      {
+        "wrong": "La carta fue escribida por ella.",
+        "right": "La carta fue escrita por ella.",
+        "why": "Escribir → escrito. Es un participio irregular (y concuerda con carta: escrita)."
+      },
+      {
+        "wrong": "El problema fue resolvido por el equipo.",
+        "right": "El problema fue resuelto por el equipo.",
+        "why": "Resolver → resuelto (participio irregular)."
+      },
+      {
+        "wrong": "Las preguntas fueron hacidas por los alumnos.",
+        "right": "Las preguntas fueron hechas por los alumnos.",
+        "why": "Hacer → hecho; con preguntas femeninas plural: hechas."
+      },
+      {
+        "wrong": "La puerta fue abrida por el viento.",
+        "right": "La puerta fue abierta por el viento.",
+        "why": "Abrir → abierto (participio irregular); aquí concuerda con puerta: abierta."
+      },
+      {
+        "wrong": "La reunión fue cancelado por el director.",
+        "right": "La reunión fue cancelada por el director.",
+        "why": "El participio concuerda con el sujeto femenino: reunión → cancelada."
+      }
+    ]
+  }
+}
