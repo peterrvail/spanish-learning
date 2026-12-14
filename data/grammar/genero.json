@@ -60,7 +60,8 @@
           "hambre",
           "arma"
         ],
-        "tip": "it is feminine, but takes el because it starts with a stressed a- (el agua fría, las aguas)."
+        "tip": "it is feminine, but takes el because it starts with a stressed a- (el agua fría, las aguas).",
+        "tag": "article"
       },
       {
         "article": "el",

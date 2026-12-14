@@ -1,0 +1,430 @@
+{
+  "connectors": {
+    "source": "claude-draft: written for the app, not from the lessons; check it against your tutor's explanations. Discourse connectors for B2 writing and speaking.",
+    "overview": "Los conectores unen ideas y dicen cómo se relacionan: contraste (sin embargo, en cambio), causa (porque, ya que), consecuencia (por eso, por lo tanto), adición (además), concesión (aunque, a pesar de que) y finalidad (para que). Fíjate en el modo: porque, ya que y por eso van con indicativo; para que, a menos que y con tal de que piden subjuntivo; aunque y a pesar de que llevan indicativo para un hecho y subjuntivo para algo hipotético o desconocido. Varios conectores son casi sinónimos, pero cambian el registro: no obstante y por consiguiente son más formales que pero y así que.",
+    "uses": [
+      {
+        "name": "Contraste",
+        "description": "sin embargo, no obstante, en cambio, por el contrario, mientras que, pero. Presentan una idea opuesta o distinta.",
+        "examples": [
+          {
+            "spanish": "Me gusta el café; sin embargo, no lo tomo por la noche.",
+            "english": "I like coffee; however, I don't drink it at night."
+          }
+        ]
+      },
+      {
+        "name": "Causa",
+        "description": "porque, ya que, puesto que, dado que, debido a, a causa de. Explican el motivo. Con indicativo; debido a y a causa de van con un sustantivo.",
+        "examples": [
+          {
+            "spanish": "No fui porque estaba enfermo.",
+            "english": "I didn't go because I was ill."
+          }
+        ]
+      },
+      {
+        "name": "Consecuencia",
+        "description": "por eso, por lo tanto, por consiguiente, así que, de modo que. Presentan el resultado; por lo tanto y por consiguiente son más formales.",
+        "examples": [
+          {
+            "spanish": "Estudió mucho; por lo tanto, aprobó.",
+            "english": "He studied a lot; therefore, he passed."
+          }
+        ]
+      },
+      {
+        "name": "Adición",
+        "description": "además, también, asimismo, no solo… sino también. Añaden una idea.",
+        "examples": [
+          {
+            "spanish": "El hotel es barato y, además, está muy bien situado.",
+            "english": "The hotel is cheap and, besides, very well located."
+          }
+        ]
+      },
+      {
+        "name": "Concesión",
+        "description": "aunque, a pesar de que, pese a que. Admiten algo y aun así continúan. Indicativo para un hecho (aunque llovía), subjuntivo para algo hipotético (aunque llueva).",
+        "examples": [
+          {
+            "spanish": "Aunque era tarde, seguimos trabajando.",
+            "english": "Although it was late, we kept working."
+          }
+        ]
+      },
+      {
+        "name": "Finalidad",
+        "description": "para, para que, a fin de que, con el fin de. Con el mismo sujeto: para + infinitivo; con sujetos distintos: para que + subjuntivo.",
+        "examples": [
+          {
+            "spanish": "Te lo explico para que lo entiendas.",
+            "english": "I'll explain it so that you understand."
+          }
+        ]
+      },
+      {
+        "name": "Condición",
+        "description": "a menos que, con tal de que, siempre que, siempre y cuando. Piden subjuntivo.",
+        "examples": [
+          {
+            "spanish": "Te presto el libro con tal de que me lo devuelvas pronto.",
+            "english": "I'll lend you the book as long as you return it soon."
+          }
+        ]
+      },
+      {
+        "name": "Organizar el discurso",
+        "description": "por un lado… por otro lado, es decir, o sea, en resumen. Estructuran lo que dices.",
+        "examples": [
+          {
+            "spanish": "Por un lado, el piso es céntrico; por otro lado, es muy ruidoso.",
+            "english": "On the one hand, the flat is central; on the other, it is very noisy."
+          }
+        ]
+      }
+    ],
+    "instructions": {
+      "fill_in": "Completa con el conector adecuado",
+      "classify": "¿Qué función tiene el conector entre corchetes?"
+    },
+    "labels": [
+      "contraste",
+      "causa",
+      "consecuencia",
+      "adición",
+      "concesión",
+      "finalidad"
+    ],
+    "fill_in": [
+      {
+        "sentence": "Estudió mucho; ___, aprobó el examen.",
+        "answer": "por eso",
+        "english": "He studied a lot; so he passed the exam.",
+        "also_accepted": [
+          "por lo tanto",
+          "por consiguiente"
+        ]
+      },
+      {
+        "sentence": "Me gusta el café; ___, no lo tomo por la noche.",
+        "answer": "sin embargo",
+        "english": "I like coffee; however, I don't drink it at night.",
+        "also_accepted": [
+          "no obstante"
+        ]
+      },
+      {
+        "sentence": "No fui a la fiesta ___ estaba enfermo.",
+        "answer": "porque",
+        "english": "I didn't go to the party because I was ill.",
+        "also_accepted": [
+          "ya que",
+          "puesto que",
+          "dado que"
+        ]
+      },
+      {
+        "sentence": "___ llovía, salimos a pasear.",
+        "answer": "Aunque",
+        "english": "Although it was raining, we went for a walk.",
+        "also_accepted": [
+          "A pesar de que",
+          "Pese a que"
+        ],
+        "note": "Un hecho real: indicativo."
+      },
+      {
+        "sentence": "Te lo explico otra vez ___ lo entiendas bien.",
+        "answer": "para que",
+        "english": "I'll explain it again so that you understand it well.",
+        "also_accepted": [
+          "a fin de que",
+          "con el fin de que"
+        ],
+        "note": "Finalidad con sujetos distintos: subjuntivo."
+      },
+      {
+        "sentence": "Mi hermano es muy ordenado; ___, yo soy muy desordenado.",
+        "answer": "en cambio",
+        "english": "My brother is very tidy; I, on the other hand, am very messy.",
+        "also_accepted": [
+          "por el contrario"
+        ]
+      },
+      {
+        "sentence": "El hotel es barato y, ___, está muy bien situado.",
+        "answer": "además",
+        "english": "The hotel is cheap and, besides, very well located.",
+        "also_accepted": [
+          "asimismo"
+        ]
+      },
+      {
+        "sentence": "No tengo coche, ___ voy a pie al trabajo.",
+        "answer": "así que",
+        "english": "I don't have a car, so I walk to work.",
+        "also_accepted": [
+          "por eso",
+          "de modo que"
+        ]
+      },
+      {
+        "sentence": "Prepara la cena; ___, yo pondré la mesa.",
+        "answer": "mientras tanto",
+        "english": "Prepare dinner; meanwhile, I will set the table.",
+        "also_accepted": [
+          "entretanto"
+        ]
+      },
+      {
+        "sentence": "Voy a estudiar medicina ___ ayudar a los enfermos.",
+        "answer": "para",
+        "english": "I'm going to study medicine in order to help the sick.",
+        "also_accepted": [
+          "con el fin de",
+          "a fin de"
+        ],
+        "note": "Mismo sujeto: para + infinitivo."
+      },
+      {
+        "sentence": "Llegamos tarde ___ el tráfico.",
+        "answer": "debido a",
+        "english": "We arrived late because of the traffic.",
+        "also_accepted": [
+          "a causa de",
+          "por culpa de",
+          "por"
+        ]
+      },
+      {
+        "sentence": "Ella trabaja en una oficina, ___ su marido trabaja en casa.",
+        "answer": "mientras que",
+        "english": "She works in an office, whereas her husband works at home.",
+        "also_accepted": [
+          "mientras",
+          "pero",
+          "en cambio"
+        ]
+      },
+      {
+        "sentence": "Había mucha niebla; ___, cancelaron los vuelos.",
+        "answer": "por lo tanto",
+        "english": "There was heavy fog; therefore, the flights were cancelled.",
+        "also_accepted": [
+          "por eso",
+          "por consiguiente"
+        ]
+      },
+      {
+        "sentence": "No voy a ir a la fiesta ___ me inviten.",
+        "answer": "a menos que",
+        "english": "I'm not going to the party unless they invite me.",
+        "also_accepted": [
+          "salvo que",
+          "a no ser que"
+        ],
+        "note": "Condición negativa: subjuntivo."
+      },
+      {
+        "sentence": "Te presto el libro ___ me lo devuelvas pronto.",
+        "answer": "con tal de que",
+        "english": "I'll lend you the book as long as you return it soon.",
+        "also_accepted": [
+          "siempre que",
+          "siempre y cuando"
+        ],
+        "note": "Condición: subjuntivo."
+      },
+      {
+        "sentence": "Es muy simpático; ___, a veces habla demasiado.",
+        "answer": "no obstante",
+        "english": "He is very nice; nevertheless, he sometimes talks too much.",
+        "also_accepted": [
+          "sin embargo"
+        ]
+      },
+      {
+        "sentence": "Se fue sin decir nada, ___ me enfadé.",
+        "answer": "por eso",
+        "english": "He left without saying anything, so I got angry.",
+        "also_accepted": [
+          "así que",
+          "de modo que"
+        ]
+      },
+      {
+        "sentence": "___ ya es tarde, mejor nos vamos.",
+        "answer": "Puesto que",
+        "english": "Since it's already late, we'd better go.",
+        "also_accepted": [
+          "Ya que",
+          "Dado que",
+          "Como"
+        ]
+      },
+      {
+        "sentence": "No solo es inteligente, sino ___ muy trabajador.",
+        "answer": "también",
+        "english": "He is not only intelligent but also very hard-working.",
+        "also_accepted": [
+          "además"
+        ]
+      },
+      {
+        "sentence": "Quiero ir al concierto, ___ no tengo entradas.",
+        "answer": "pero",
+        "english": "I want to go to the concert, but I don't have tickets.",
+        "also_accepted": [
+          "aunque"
+        ]
+      },
+      {
+        "sentence": "Mis padres ahorran dinero ___ yo pueda comprar una casa.",
+        "answer": "para que",
+        "english": "My parents save money so that I can buy a house.",
+        "also_accepted": [
+          "a fin de que",
+          "con el fin de que"
+        ],
+        "note": "Sujetos distintos: para que + subjuntivo."
+      },
+      {
+        "sentence": "___ el piso es céntrico; por otro lado, es muy ruidoso.",
+        "answer": "Por un lado",
+        "english": "On the one hand the flat is central; on the other hand it is very noisy.",
+        "also_accepted": [
+          "Por una parte"
+        ]
+      },
+      {
+        "sentence": "La reunión es a las nueve, ___, dentro de una hora.",
+        "answer": "es decir",
+        "english": "The meeting is at nine, that is, in an hour.",
+        "also_accepted": [
+          "o sea"
+        ]
+      }
+    ],
+    "translate": [
+      {
+        "english": "However, I decided to stay.",
+        "spanish": "Sin embargo, decidí quedarme.",
+        "also_accepted": [
+          "No obstante, decidí quedarme.",
+          "Aun así, decidí quedarme."
+        ]
+      },
+      {
+        "english": "She didn't come because she was sick.",
+        "spanish": "No vino porque estaba enferma.",
+        "also_accepted": [
+          "Ella no vino porque estaba enferma.",
+          "No vino ya que estaba enferma.",
+          "No vino puesto que estaba enferma."
+        ]
+      },
+      {
+        "english": "Although it was late, we kept working.",
+        "spanish": "Aunque era tarde, seguimos trabajando.",
+        "also_accepted": [
+          "Aunque era tarde, seguíamos trabajando.",
+          "A pesar de que era tarde, seguimos trabajando."
+        ]
+      },
+      {
+        "english": "I'll lend you the car as long as you bring it back tomorrow.",
+        "spanish": "Te presto el coche con tal de que me lo devuelvas mañana.",
+        "also_accepted": [
+          "Te presto el coche siempre que me lo devuelvas mañana.",
+          "Te presto el coche siempre y cuando me lo devuelvas mañana.",
+          "Te dejo el coche con tal de que me lo devuelvas mañana."
+        ]
+      },
+      {
+        "english": "He studied a lot; therefore, he passed.",
+        "spanish": "Estudió mucho; por lo tanto, aprobó.",
+        "also_accepted": [
+          "Estudió mucho; por eso, aprobó.",
+          "Estudió mucho; por consiguiente, aprobó.",
+          "Estudió mucho, así que aprobó."
+        ]
+      },
+      {
+        "english": "I'm learning Spanish so that I can work in Mexico.",
+        "spanish": "Estoy aprendiendo español para poder trabajar en México.",
+        "also_accepted": [
+          "Aprendo español para poder trabajar en México."
+        ]
+      },
+      {
+        "english": "Besides, the rent is very high.",
+        "spanish": "Además, el alquiler es muy alto.",
+        "also_accepted": [
+          "Además el alquiler es muy alto.",
+          "Asimismo, el alquiler es muy alto."
+        ]
+      },
+      {
+        "english": "My brother likes sports, whereas I prefer reading.",
+        "spanish": "A mi hermano le gustan los deportes, mientras que yo prefiero leer.",
+        "also_accepted": [
+          "A mi hermano le gustan los deportes, en cambio yo prefiero leer.",
+          "A mi hermano le gusta el deporte, mientras que yo prefiero leer."
+        ]
+      }
+    ],
+    "classify": [
+      {
+        "sentence": "No me gusta el pescado; [sin embargo], hoy lo voy a probar.",
+        "answer": "contraste",
+        "why": "Sin embargo presenta una idea contraria a la anterior."
+      },
+      {
+        "sentence": "Llegué tarde [porque] había mucho tráfico.",
+        "answer": "causa",
+        "why": "Porque explica el motivo."
+      },
+      {
+        "sentence": "Llovía mucho; [por eso], nos quedamos en casa.",
+        "answer": "consecuencia",
+        "why": "Por eso introduce el resultado."
+      },
+      {
+        "sentence": "El hotel es limpio y, [además], muy barato.",
+        "answer": "adición",
+        "why": "Además añade otra idea."
+      },
+      {
+        "sentence": "[Aunque] estaba cansado, siguió corriendo.",
+        "answer": "concesión",
+        "why": "Aunque admite una dificultad y aun así continúa."
+      },
+      {
+        "sentence": "Te llamo [para que] sepas la verdad.",
+        "answer": "finalidad",
+        "why": "Para que indica el objetivo (con subjuntivo)."
+      },
+      {
+        "sentence": "[Mientras que] mi hermana estudia, yo trabajo.",
+        "answer": "contraste",
+        "why": "Mientras que contrasta dos situaciones."
+      },
+      {
+        "sentence": "[Ya que] no vienes, iré solo.",
+        "answer": "causa",
+        "why": "Ya que da la razón de lo que sigue."
+      },
+      {
+        "sentence": "Estudié mucho, [así que] aprobé.",
+        "answer": "consecuencia",
+        "why": "Así que introduce el resultado."
+      },
+      {
+        "sentence": "[A pesar de que] llovía, salimos.",
+        "answer": "concesión",
+        "why": "A pesar de que admite un obstáculo y aun así se actúa."
+      }
+    ]
+  }
+}

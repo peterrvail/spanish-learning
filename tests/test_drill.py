@@ -397,7 +397,8 @@ def test_grading_eligible_only_for_typed_sentences():
 
 def test_judge_request_and_verdicts():
     client = FakeGrader()
-    assert grading.judge(client, SENTENCE, "Te quería pedir un favor") == {"correct": True, "feedback": "Also natural."}
+    assert grading.judge(client, SENTENCE, "Te quería pedir un favor") == {
+        "correct": True, "feedback": "Also natural.", "accent_fix": None}
     kw = client.calls[0]
     assert kw["model"] == "claude-opus-5-5" and kw["fallbacks"] == "default"
     assert kw["output_config"]["effort"] == "low" and kw["output_config"]["format"]["type"] == "json_schema"
@@ -439,7 +440,7 @@ def test_drill_accepts_paraphrase_claude_approves(db, monkeypatch):
     at.run()
     assert not at.exception
     assert len(client.calls) == 1 and at.session_state["score"] == 1
-    assert any("también vale" in m.value for m in at.success)
+    assert any("works too" in m.value for m in at.success)
     assert progress.due_count() == 0  # logged as correct
 
 
@@ -881,7 +882,9 @@ def test_stale_helper_modules_are_reloaded():
     assert progress.due_keys is unchanged
 
 PATTERN_TRACKS = {"se": [47, 80], "relativos": [83], "cond_perfecto": [43, 55],
-                  "si_hipotetico": [78], "cognados": [2, 3, 4, 5, 12]}
+                  "si_hipotetico": [78], "cognados": [2, 3, 4, 5, 12],
+                  # B1 -> B2 topics the 90 tracks don't reach
+                  "subj_imperfecto": [], "estilo_indirecto": [], "conectores": [], "pasiva_ser": []}
 
 
 @pytest.mark.parametrize("module", list(pattern_modules.MODULES))
@@ -916,7 +919,7 @@ def test_pattern_module_is_wired_in(module, db):
     at.session_state["active_command"] = f"!repasar {module}"
     at.run()
     assert not at.exception
-    assert any("Language Transfer" in m.value for m in at.markdown)
+    assert any("Language Transfer" in m.value for m in at.markdown) == bool(PATTERN_TRACKS[module])
 
 
 def test_review_queue_keeps_alternatives_and_own_choices(db):
@@ -1504,3 +1507,141 @@ def test_subject_pronoun_is_accepted_when_the_question_names_it():
     assert not sd.check_answer("yo el libro", no_person)[0]
     article = item("come", prompt="Completa: el perro ___ (comer)")        # "el" the article is not "él"
     assert not sd.check_answer("él come", article)[0]
+
+
+
+# --- the Claude judge and the exact match agree about accents and pronouns --------------
+
+def test_judge_reports_accent_only_fixes_and_distrusts_rewrites():
+    reply = '{"correct": true, "corrected": "%s", "feedback": ""}'
+    fixed = grading.judge(FakeGrader(reply % "Te quería pedir un favor."), SENTENCE, "te queria pedir un favor")
+    assert fixed == {"correct": True, "feedback": "", "accent_fix": "Te quería pedir un favor."}
+    # Accents right: nothing to fix. Capitals and punctuation are not accents.
+    assert grading.judge(FakeGrader(reply % "Te quería pedir un favor"), SENTENCE, "te quería pedir un favor.")["accent_fix"] is None
+    # A "correction" that changes words says nothing about accents, so it is ignored.
+    assert grading.judge(FakeGrader(reply % "Quería pedirte un favor."), SENTENCE, "te queria pedir un favor")["accent_fix"] is None
+    assert grading.judge(FakeGrader('{"correct": true, "feedback": ""}'), SENTENCE, "x")["accent_fix"] is None  # old-style reply
+    assert "accents" in grading._SYSTEM and "corrected" in grading._SCHEMA["required"]
+
+
+def test_reworded_answer_without_accents_is_the_same_yellow_miss_as_an_exact_one(db, monkeypatch):
+    # Exact path: right answer, accent missing -> yellow, a miss.
+    exact = _app()
+    item = _sentence_drill(exact, monkeypatch, FakeGrader())
+    items = exact.session_state["drill_items"]
+    items[0] = {k: v for k, v in dict(item, target_form="Quería pedirte un favor.").items() if k != "accepted_forms"}
+    exact.run()                                                                  # (a target that has accents)
+    exact.text_input(key=f"answer_{item['id']}").set_value("queria pedirte un favor")
+    next(b for b in exact.button if "Submit" in b.label).click()
+    exact.run()
+    assert exact.warning and not exact.success and not exact.error and exact.session_state["score"] == 0
+    # Judged path: reworded, accents missing. The judge says right Spanish and gives the accented version.
+    client = FakeGrader('{"correct": true, "corrected": "Me encontraba mal, pero tenía que ir.", "feedback": "Natural."}')
+    judged = _app()
+    item = _sentence_drill(judged, monkeypatch, client)
+    judged.text_input(key=f"answer_{item['id']}").set_value("Me encontraba mal, pero tenia que ir.")
+    next(b for b in judged.button if "Submit" in b.label).click()
+    judged.run()
+    assert not judged.exception and len(client.calls) == 1
+    assert any("only the accent is missing" in w.value and "Me encontraba mal, pero tenía que ir." in w.value
+               for w in judged.warning)
+    assert not judged.success and not judged.error and judged.session_state["score"] == 0
+    assert judged.session_state["answers"][0]["is_correct"] is False
+    assert progress.due_count() >= 1
+    attempt = progress.export_backup()["attempts"][-1]                           # (the exact-path miss is the one before)
+    assert attempt["error_tag"] == "accent" and attempt["is_correct"] == 0
+    # Same reworded answer with its accents right: judged correct, green, not a miss.
+    client = FakeGrader('{"correct": true, "corrected": "Me encontraba mal, pero tenía que ir.", "feedback": ""}')
+    judged = _app()
+    item = _sentence_drill(judged, monkeypatch, client)
+    judged.text_input(key=f"answer_{item['id']}").set_value("Me encontraba mal, pero tenía que ir.")
+    next(b for b in judged.button if "Submit" in b.label).click()
+    judged.run()
+    assert judged.success and not judged.warning and not judged.error and judged.session_state["score"] == 1
+
+
+def test_all_feedback_messages_are_in_one_language():
+    import inspect
+    block = inspect.getsource(sd.run_drill)
+    for spanish in ("Ojo con la tilde", "¡Correcto!", "La respuesta:", "Respuesta modelo", "Con pista", "No se pudo consultar"):
+        assert spanish not in block
+    assert "Ojo con la tilde" not in inspect.getsource(sd)
+
+
+# --- subject pronouns without Claude ------------------------------------------------------
+
+def test_added_subject_pronoun_is_accepted_when_the_english_sentence_names_the_subject():
+    spoke = item("Hablé con mi jefe ayer.", prompt="Translate to Spanish (preterite): I spoke with my boss yesterday.")
+    assert sd.check_answer("Yo hablé con mi jefe ayer.", spoke)[0] and sd.check_answer("hablé con mi jefe ayer", spoke)[0]
+    assert not sd.check_answer("Él hablé con mi jefe ayer.", spoke)[0]                 # not the subject of the sentence
+    assert sd.check_answer("Yo hable con mi jefe ayer.", spoke) == (True, "Hablé con mi jefe ayer.", True)  # accent: yellow
+    we = item("Vivíamos en Madrid.", prompt="Translate to Spanish (imperfect): We used to live in Madrid.")
+    assert sd.check_answer("Nosotros vivíamos en Madrid.", we)[0] and sd.check_answer("Nosotras vivíamos en Madrid", we)[0]
+    assert not sd.check_answer("Yo vivíamos en Madrid.", we)[0]
+    she = item("Estaba cansada.", prompt="Translate to Spanish (imperfect): She was tired.")
+    assert sd.check_answer("Ella estaba cansada.", she)[0] and not sd.check_answer("Él estaba cansada.", she)[0]
+    you = item("Querías ir.", prompt="Translate to Spanish (imperfect): You wanted to go.")
+    assert sd.check_answer("Tú querías ir.", you)[0] and not sd.check_answer("Yo querías ir.", you)[0]
+    no_subject = item("Llovía mucho.", prompt="Translate to Spanish (imperfect): It was raining a lot.")
+    assert not sd.check_answer("Yo llovía mucho.", no_subject)[0]
+
+
+# --- slash shorthand -------------------------------------------------------------------------
+
+@pytest.mark.parametrize("raw,expected", [
+    ("trabajador/a", ["trabajador", "trabajadora"]),
+    ("inglés/a", ["inglés", "inglesa"]),                          # the accent goes: not "inglésa"
+    ("gruñón/a", ["gruñón", "gruñona"]),
+    ("jefe/a", ["jefe", "jefa"]),
+    ("cansado/a", ["cansado", "cansada"]),
+    ("el trabajador/a", ["el trabajador", "la trabajadora"]),     # the article follows the gender
+    ("un inglés/a", ["un inglés", "una inglesa"]),
+    ("el/la estudiante", ["el estudiante", "la estudiante"]),      # not just "el"
+    ("la/el cliente", ["la cliente", "el cliente"]),
+    ("el apartamento/piso", ["el apartamento", "el piso"]),
+    ("Él es trabajador/a.", ["Él es trabajador.", "Él es trabajadora."]),
+])
+def test_split_alternates_slash_shorthand(raw, expected):
+    assert sd.split_alternates(raw) == expected
+
+
+def test_slash_shorthand_in_a_sentence_never_accepts_a_bare_letter():
+    target = item("Él es trabajador/a.")
+    assert sd.check_answer("Él es trabajadora", target)[0] and sd.check_answer("Él es trabajador.", target)[0]
+    assert not sd.check_answer("Él es a.", target)[0] and not sd.check_answer("es a", target)[0]
+    assert "Él es a." not in sd.sentence_forms("Él es trabajador/a.")
+    assert sd.sentence_forms("Para ser honesto/a.")[:2] == ["Para ser honesto.", "Para ser honesta."]
+
+
+def test_unsent_writes_survive_a_reload_of_the_module(turso, monkeypatch, tmp_path):
+    import importlib
+    monkeypatch.setattr(progress, "RETRY_AFTER_SECONDS", 30)
+    monkeypatch.setattr(progress, "_unsent", [])
+    monkeypatch.setattr(progress, "_restored", True)
+    t0 = datetime(2026, 1, 1, 12)
+    progress.record_attempt(item("uno"), False, now=t0)
+    turso.fail_next = 1
+    assert progress.record_attempt(item("dos"), False, now=t0) is False
+    assert progress.set_lt_done(6) is False                                       # during the pause
+    assert progress.unsent_count() == 2 and (tmp_path / "unsent_writes.json").exists()
+    importlib.reload(progress)           # a redeploy of the running app loads a fresh copy of the module
+    try:
+        assert progress.unsent_count() == 2                                       # read back from the file
+        monkeypatch.setattr(progress, "_paused_until", None)
+        monkeypatch.setattr(progress, "RETRY_AFTER_SECONDS", 0)
+        assert progress.due_count(now=t0) == 2                                    # sent first, in order
+        assert progress.unsent_count() == 0 and not (tmp_path / "unsent_writes.json").exists()
+        assert [a["target_form"] for a in progress.export_backup()["attempts"]] == ["uno", "dos"]
+        assert progress.lt_done() == {6}
+    finally:
+        importlib.reload(progress)
+
+
+def test_a_damaged_queue_file_is_ignored(turso, monkeypatch, tmp_path):
+    monkeypatch.setattr(progress, "_unsent", [])
+    monkeypatch.setattr(progress, "_restored", False)
+    (tmp_path / "unsent_writes.json").write_text("{not json")
+    assert progress.unsent_count() == 0
+    monkeypatch.setattr(progress, "_restored", False)
+    (tmp_path / "unsent_writes.json").write_text('[[["INSERT INTO lt_done (track) VALUES (?)", [9]]]]')
+    assert progress.unsent_count() == 1 and progress.due_count() == 0 and progress.lt_done() == {9}

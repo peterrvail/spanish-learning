@@ -290,3 +290,12 @@ def test_repaso_and_mixto_work(db):
         at.session_state["active_command"] = f"!drill {module}"
         at.run()
         assert not at.exception and at.session_state["drill_items"]
+
+
+def test_la_agua_is_an_article_slip_not_a_gender_one():
+    # agua is feminine, so "la" is the learner's gender instinct: the rule being missed is
+    # "feminine nouns starting with a stressed a- take el", not gender agreement.
+    for wrong, target in [("la agua", "el agua"), ("la águila", "el águila"), ("las alma", "el alma")]:
+        assert genero.error_tag(genero.explain(wrong, target)) == "article", wrong
+    assert genero.error_tag(genero.explain("el calle", "la calle")) == "gender_agreement"
+    assert genero.error_tag(genero.explain("la problema", "el problema")) == "gender_agreement"  # Greek -ma: a gender slip

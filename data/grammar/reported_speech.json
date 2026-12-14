@@ -1,0 +1,319 @@
+{
+  "reported_speech": {
+    "source": "claude-draft: written for the app, not from the lessons; check it against your tutor's explanations. Reported speech: backshifting after a past reporting verb.",
+    "overview": "En el estilo indirecto contamos lo que dijo otra persona. Si el verbo que introduce (dijo, explicó, preguntó) está en pasado, los tiempos \"retroceden\": el presente pasa al imperfecto (estoy cansada → dijo que estaba cansada), el futuro al condicional (llegaré → dijo que llegaría), el pretérito perfecto al pluscuamperfecto (he terminado → dijo que había terminado) y el imperativo al imperfecto de subjuntivo (cierra la puerta → me dijo que cerrara la puerta). También cambian los pronombres, los posesivos y las referencias de tiempo y lugar: aquí → allí, hoy → ese día, mañana → al día siguiente, ayer → el día anterior. Las preguntas se cuentan con si (sí/no) o con la palabra interrogativa. Ojo: si lo que se dijo sigue siendo verdad, el presente también es posible (dijo que está cansada); este módulo practica el retroceso de tiempos.",
+    "uses": [
+      {
+        "name": "Afirmaciones: dijo que…",
+        "description": "Presente → imperfecto; futuro → condicional; pretérito perfecto → pluscuamperfecto. El pretérito se queda o pasa al pluscuamperfecto.",
+        "examples": [
+          {
+            "spanish": "«Estoy cansada», dijo Marta. → Marta dijo que estaba cansada.",
+            "english": "Marta said she was tired."
+          }
+        ]
+      },
+      {
+        "name": "Órdenes y peticiones",
+        "description": "Imperativo → imperfecto de subjuntivo con que: dijo que / pidió que / ordenó que + subjuntivo.",
+        "examples": [
+          {
+            "spanish": "«Cierra la puerta». → Me dijo que cerrara la puerta.",
+            "english": "He told me to close the door."
+          }
+        ]
+      },
+      {
+        "name": "Preguntas sí/no",
+        "description": "Se cuentan con si: preguntó si + verbo retrocedido.",
+        "examples": [
+          {
+            "spanish": "«¿Tienes hambre?» → Me preguntó si tenía hambre.",
+            "english": "He asked me if I was hungry."
+          }
+        ]
+      },
+      {
+        "name": "Preguntas con interrogativo",
+        "description": "Se conserva la palabra interrogativa (dónde, cuándo, qué, quién…) y retrocede el verbo.",
+        "examples": [
+          {
+            "spanish": "«¿Dónde vives?» → Me preguntó dónde vivía.",
+            "english": "She asked me where I lived."
+          }
+        ]
+      },
+      {
+        "name": "Tiempo, lugar y personas",
+        "description": "aquí → allí; hoy → ese día; ahora → en ese momento; mañana → al día siguiente; ayer → el día anterior; mi/tu → su (según quién habla).",
+        "examples": [
+          {
+            "spanish": "«Aquí hace calor». → Dijo que allí hacía calor.",
+            "english": "She said it was hot there."
+          }
+        ]
+      }
+    ],
+    "instructions": {
+      "fill_in": "Pasa a estilo indirecto",
+      "classify": "¿Cómo se cuenta esto en estilo indirecto?"
+    },
+    "labels": [
+      "afirmación (dijo que…)",
+      "pregunta sí/no (preguntó si…)",
+      "pregunta con interrogativo (preguntó dónde…)",
+      "orden o petición (pidió que… + subjuntivo)"
+    ],
+    "fill_in": [
+      {
+        "sentence": "«Estoy cansada», dijo Marta. → Marta dijo que ___ (estar) cansada.",
+        "answer": "estaba",
+        "english": "Marta said she was tired."
+      },
+      {
+        "sentence": "«Vivo en Lima», me explicó Pedro. → Pedro me explicó que ___ (vivir) en Lima.",
+        "answer": "vivía",
+        "english": "Pedro explained to me that he lived in Lima."
+      },
+      {
+        "sentence": "«Trabajamos mucho», dijeron mis vecinos. → Mis vecinos dijeron que ___ (trabajar) mucho.",
+        "answer": "trabajaban",
+        "english": "My neighbours said they worked a lot."
+      },
+      {
+        "sentence": "«Voy a estudiar medicina», anunció Ana. → Ana anunció que ___ (ir) a estudiar medicina.",
+        "answer": "iba",
+        "english": "Ana announced she was going to study medicine."
+      },
+      {
+        "sentence": "«Llegaré tarde», avisó Luis. → Luis avisó que ___ (llegar) tarde.",
+        "answer": "llegaría",
+        "english": "Luis warned that he would arrive late.",
+        "note": "El futuro pasa al condicional."
+      },
+      {
+        "sentence": "«Compraré el pan», prometió mi madre. → Mi madre prometió que ___ (comprar) el pan.",
+        "answer": "compraría",
+        "english": "My mother promised she would buy the bread.",
+        "note": "El futuro pasa al condicional."
+      },
+      {
+        "sentence": "«He terminado el informe», dijo la jefa. → La jefa dijo que ___ (terminar) el informe.",
+        "answer": "había terminado",
+        "english": "The boss said she had finished the report.",
+        "note": "El pretérito perfecto pasa al pluscuamperfecto."
+      },
+      {
+        "sentence": "«No he visto esa película», me confesó Juan. → Juan me confesó que no ___ (ver) esa película.",
+        "answer": "había visto",
+        "english": "Juan confessed to me that he hadn't seen that film.",
+        "note": "El pretérito perfecto pasa al pluscuamperfecto."
+      },
+      {
+        "sentence": "«Ayer comí en un restaurante nuevo», contó Rosa. → Rosa contó que el día anterior ___ (comer) en un restaurante nuevo.",
+        "answer": "había comido",
+        "english": "Rosa said that the day before she had eaten at a new restaurant.",
+        "also_accepted": [
+          "comió"
+        ],
+        "note": "Ayer → el día anterior; el pretérito puede quedarse o pasar al pluscuamperfecto."
+      },
+      {
+        "sentence": "«Cierra la puerta», me dijo mi padre. → Mi padre me dijo que ___ (cerrar) la puerta.",
+        "answer": "cerrara",
+        "english": "My father told me to close the door.",
+        "also_accepted": [
+          "cerrase"
+        ],
+        "note": "Si la orden sigue vigente también se oye «que cierre»; aquí practicamos el retroceso."
+      },
+      {
+        "sentence": "«Haz los deberes», les dijo la profesora. → La profesora les dijo que ___ (hacer) los deberes.",
+        "answer": "hicieran",
+        "english": "The teacher told them to do their homework.",
+        "also_accepted": [
+          "hiciesen"
+        ]
+      },
+      {
+        "sentence": "«No me llames», me pidió ella. → Ella me pidió que no la ___ (llamar).",
+        "answer": "llamara",
+        "english": "She asked me not to call her.",
+        "also_accepted": [
+          "llamase"
+        ]
+      },
+      {
+        "sentence": "«¿Dónde vives?», me preguntó Sara. → Sara me preguntó dónde ___ (vivir).",
+        "answer": "vivía",
+        "english": "Sara asked me where I lived."
+      },
+      {
+        "sentence": "«¿Tienes hambre?», me preguntó Tomás. → Tomás me preguntó si ___ (tener) hambre.",
+        "answer": "tenía",
+        "english": "Tomás asked me if I was hungry."
+      },
+      {
+        "sentence": "«¿Cuándo llegarán?», preguntó el guía. → El guía preguntó cuándo ___ (llegar).",
+        "answer": "llegarían",
+        "english": "The guide asked when they would arrive."
+      },
+      {
+        "sentence": "«Aquí hace mucho calor», dijo Elena. → Elena dijo que allí ___ (hacer) mucho calor.",
+        "answer": "hacía",
+        "english": "Elena said it was very hot there.",
+        "note": "Aquí → allí."
+      },
+      {
+        "sentence": "«Ahora no tengo tiempo», dijo mi jefe. → Mi jefe dijo que en ese momento no ___ (tener) tiempo.",
+        "answer": "tenía",
+        "english": "My boss said he didn't have time at that moment.",
+        "note": "Ahora → en ese momento."
+      },
+      {
+        "sentence": "«Quiero un café», dijo el cliente. → El cliente dijo que ___ (querer) un café.",
+        "answer": "quería",
+        "english": "The customer said he wanted a coffee."
+      },
+      {
+        "sentence": "«Podemos ayudarte», dijeron mis amigos. → Mis amigos dijeron que ___ (poder) ayudarme.",
+        "answer": "podían",
+        "english": "My friends said they could help me."
+      },
+      {
+        "sentence": "«Salgo a las ocho», dijo Teresa. → Teresa dijo que ___ (salir) a las ocho.",
+        "answer": "salía",
+        "english": "Teresa said she left at eight."
+      }
+    ],
+    "translate": [
+      {
+        "english": "She said she was tired.",
+        "spanish": "Dijo que estaba cansada.",
+        "also_accepted": [
+          "Ella dijo que estaba cansada."
+        ]
+      },
+      {
+        "english": "He told me he would call me later.",
+        "spanish": "Me dijo que me llamaría más tarde.",
+        "also_accepted": [
+          "Él me dijo que me llamaría más tarde.",
+          "Me dijo que me iba a llamar más tarde."
+        ]
+      },
+      {
+        "english": "They said they had already eaten.",
+        "spanish": "Dijeron que ya habían comido.",
+        "also_accepted": [
+          "Ellos dijeron que ya habían comido."
+        ]
+      },
+      {
+        "english": "I asked her where she lived.",
+        "spanish": "Le pregunté dónde vivía.",
+        "also_accepted": [
+          "Yo le pregunté dónde vivía.",
+          "Le pregunté dónde vivía ella."
+        ]
+      },
+      {
+        "english": "The doctor told me to rest.",
+        "spanish": "El médico me dijo que descansara.",
+        "also_accepted": [
+          "El médico me dijo que descansase.",
+          "La médica me dijo que descansara.",
+          "La médica me dijo que descansase."
+        ]
+      },
+      {
+        "english": "My boss asked if I had finished the report.",
+        "spanish": "Mi jefe me preguntó si había terminado el informe.",
+        "also_accepted": [
+          "Mi jefa me preguntó si había terminado el informe."
+        ]
+      },
+      {
+        "english": "He promised he wouldn't be late.",
+        "spanish": "Prometió que no llegaría tarde.",
+        "also_accepted": [
+          "Él prometió que no llegaría tarde.",
+          "Prometió no llegar tarde."
+        ]
+      },
+      {
+        "english": "She told us she was going to travel the following week.",
+        "spanish": "Nos dijo que iba a viajar la semana siguiente.",
+        "also_accepted": [
+          "Nos dijo que viajaría la semana siguiente.",
+          "Ella nos dijo que iba a viajar la semana siguiente.",
+          "Nos dijo que iba a viajar la semana próxima.",
+          "Nos dijo que viajaría la semana próxima."
+        ]
+      },
+      {
+        "english": "They asked us not to make noise.",
+        "spanish": "Nos pidieron que no hiciéramos ruido.",
+        "also_accepted": [
+          "Nos pidieron que no hiciésemos ruido."
+        ]
+      },
+      {
+        "english": "María said that her brother had called.",
+        "spanish": "María dijo que su hermano había llamado."
+      }
+    ],
+    "classify": [
+      {
+        "sentence": "Estoy cansada.",
+        "answer": "afirmación (dijo que…)",
+        "why": "Es una afirmación: dijo que + el verbo retrocede (estaba)."
+      },
+      {
+        "sentence": "¿Tienes hambre?",
+        "answer": "pregunta sí/no (preguntó si…)",
+        "why": "Se responde con sí o no: preguntó si + imperfecto."
+      },
+      {
+        "sentence": "¿Dónde vives?",
+        "answer": "pregunta con interrogativo (preguntó dónde…)",
+        "why": "Lleva palabra interrogativa: preguntó dónde vivía."
+      },
+      {
+        "sentence": "Cierra la puerta.",
+        "answer": "orden o petición (pidió que… + subjuntivo)",
+        "why": "Es un imperativo: dijo que cerrara la puerta."
+      },
+      {
+        "sentence": "Llegaré tarde.",
+        "answer": "afirmación (dijo que…)",
+        "why": "Es una afirmación en futuro: dijo que llegaría tarde."
+      },
+      {
+        "sentence": "¿Cuándo llegas?",
+        "answer": "pregunta con interrogativo (preguntó dónde…)",
+        "why": "Lleva cuándo: preguntó cuándo llegaba."
+      },
+      {
+        "sentence": "¿Vienes a la fiesta?",
+        "answer": "pregunta sí/no (preguntó si…)",
+        "why": "Se responde con sí o no: preguntó si venía a la fiesta."
+      },
+      {
+        "sentence": "No me llames.",
+        "answer": "orden o petición (pidió que… + subjuntivo)",
+        "why": "Es un imperativo negativo: pidió que no lo llamara."
+      },
+      {
+        "sentence": "¿Quién ha llamado?",
+        "answer": "pregunta con interrogativo (preguntó dónde…)",
+        "why": "Lleva quién: preguntó quién había llamado."
+      },
+      {
+        "sentence": "Por favor, ayúdame.",
+        "answer": "orden o petición (pidió que… + subjuntivo)",
+        "why": "Es una petición: pidió que lo ayudara."
+      }
+    ]
+  }
+}

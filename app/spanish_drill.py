@@ -420,6 +420,18 @@ def render_command_menu(columns=2):
 
 _ARTICLES = ("el ", "la ", "los ", "las ", "un ", "una ")
 
+_FEMININE_ARTICLE = {"el": "la", "un": "una", "los": "las", "unos": "unas"}
+
+def _feminine(masc):
+    """The feminine of a masculine adjective or noun written 'masc/a':
+    cansado -> cansada, jefe -> jefa, trabajador -> trabajadora,
+    inglés -> inglesa (the accent goes), gruñón -> gruñona."""
+    if masc.endswith("o") or masc.endswith("e"):
+        return masc[:-1] + "a"
+    if masc.endswith(("án", "én", "ín", "ón", "és")):
+        return masc[:-2] + {"á": "a", "é": "e", "í": "i", "ó": "o"}.get(masc[-2], masc[-2]) + masc[-1] + "a"
+    return masc + "a"
+
 def _expand_segment(seg):
     """Expand one '/'-bearing chunk of a vocab 'spanish' field into the list of
     literal forms it represents. Handles three shapes seen in the data:
@@ -430,11 +442,15 @@ def _expand_segment(seg):
     Anything else has a trailing descriptive parenthetical stripped, e.g.
     'el centro (de la ciudad)' -> ['el centro']."""
     seg = seg.strip()
-    m = re.match(r"^(\S+)/a(\(s\))?$", seg)
+    m = re.match(r"^(el|la|los|las|un|una)/(el|la|los|las|un|una) (.+)$", seg)  # el/la estudiante
     if m:
-        masc = m.group(1)
-        fem = masc[:-1] + "a" if masc.endswith("o") else masc + "a"
-        return [masc, fem]
+        return [f"{m.group(1)} {m.group(3)}", f"{m.group(2)} {m.group(3)}"]
+    m = re.match(r"^(.*?)([^\s/]+)/a([.!?…]*)$", seg)                                   # trabajador/a, el inglés/a
+    if m and len(m.group(2)) >= 3:
+        before, masc, end = m.groups()
+        # With an article in front ("el inglés/a") the feminine form takes the feminine article.
+        fem_before = re.sub(r"(?<!\S)(el|un|los|unos)\s*$", lambda a: _FEMININE_ARTICLE[a.group(1)] + " ", before)
+        return [before + masc + end, fem_before + _feminine(masc) + end]
     m = re.match(r"^(\S+)\(se\)$", seg)
     if m:
         return [m.group(1) + "se"]
@@ -479,7 +495,8 @@ def _loose(s):
     s = re.sub(r"[¿?¡!.,;:\[\]]", " ", s.strip().lower())
     return " ".join(s.split())
 
-_SUBJECT_PRONOUNS = ("yo", "tú", "él", "ella", "usted", "nosotros", "nosotras", "ellos", "ellas", "ustedes")
+_SUBJECT_PRONOUNS = ("yo", "tú", "él", "ella", "usted", "nosotros", "nosotras", "vosotros", "vosotras",
+                     "ellos", "ellas", "ustedes")
 
 def sentence_forms(raw):
     """Every acceptable rendering of a full-sentence target: expands 'honesto/a'
@@ -496,8 +513,8 @@ def sentence_forms(raw):
                 continue
             changed = True
             first, second = m.group(1), m.group(2)
-            if second == "a" and first.endswith("o"):
-                second = first[:-1] + "a"
+            if second == "a" and len(first) >= 3:
+                second = _feminine(first)
             for choice in (first, second):
                 expanded.append(f[:m.start()] + choice + f[m.end():])
         forms = expanded
@@ -555,17 +572,33 @@ def check_answer(user_answer, item):
         return check_answer(rest, item)
     return False, None, False
 
+# The subject an English sentence starts with, and the Spanish pronouns that can stand for it.
+_ENGLISH_SUBJECTS = {"i": ("yo",), "we": ("nosotros", "nosotras"), "he": ("él",), "she": ("ella",),
+                     "they": ("ellos", "ellas"), "you": ("tú", "usted", "vosotros", "vosotras", "ustedes")}
+
+def _named_subjects(prompt):
+    """The Spanish subject pronouns a question asks for: ones it names ("...
+    nosotros form", "(estar/yo)"), and the one for the English subject of a
+    translation ("Translate to Spanish: I spoke with my boss" -> yo)."""
+    low = prompt.lower()
+    named = {p for p in _SUBJECT_PRONOUNS if re.search(rf"(?<!\w){re.escape(p)}(?!\w)", low)}
+    m = re.search(r"translate to spanish[^:]*:\s*[\"'¿¡(]*(\w+)", low)
+    if m:
+        named.update(_ENGLISH_SUBJECTS.get(m.group(1), ()))
+    return named
+
 def _without_named_subject(typed, prompt):
-    """The answer minus a leading subject pronoun, if the prompt names that
-    pronoun ("... nosotros form", "(estar/yo)"); otherwise None. A pronoun
-    the prompt doesn't name stays, so "yo come" is not waved through for an
-    "él form" question. The pronoun's own accent is not checked: it isn't
-    what is being asked."""
+    """The answer minus a leading subject pronoun, if the question names that
+    pronoun (see _named_subjects); otherwise None. A pronoun the question
+    doesn't name stays, so "yo come" is not waved through for an "él form"
+    question. The pronoun's own accent is not checked: it isn't what is being
+    asked. This is the exact-match half of what the Claude judge allows
+    (added or dropped subject pronouns), so the two agree wherever the
+    question tells us who the subject is."""
     words = _loose(typed).split()
     if len(words) < 2:
         return None
-    named = {_normalize_for_grading(p) for p in _SUBJECT_PRONOUNS
-             if re.search(rf"(?<!\w){re.escape(p)}(?!\w)", prompt.lower())}
+    named = {_normalize_for_grading(p) for p in _named_subjects(prompt)}
     return " ".join(words[1:]) if _normalize_for_grading(words[0]) in named else None
 
 def is_correct_answer(user_answer, item):
@@ -1812,21 +1845,20 @@ def run_drill(module_type="imperativo", duration_seconds=None):
             # Feedback phase: show the result and wait for the user to move on,
             # at their own pace, instead of a hardcoded sleep.
             if pending.get("revealed"):
-                st.info(f"🤷 La respuesta: **{pending['target_form']}**")
+                st.info(f"🤷 The answer: **{pending['target_form']}**")
                 if pending.get("explanation"):
                     st.caption(f"💡 {pending['explanation']}")
             elif pending["is_correct"] and pending.get("ai_review"):
                 # Didn't match the model answer, but Claude judged it right.
-                st.success("✅ ¡Correcto! Tu versión también vale.")
-                st.caption(f"Respuesta modelo: {pending['target_form']}")
+                st.success("✅ Correct! Your version works too.")
+                st.caption(f"Model answer: {pending['target_form']}")
                 if pending["ai_review"].get("feedback"):
                     st.info(f"🤖 {pending['ai_review']['feedback']}")
             elif pending["is_correct"]:
+                # (A missing accent never lands here: it is yellow and a miss, below.)
                 st.success(f"✅ Correct! '{pending['target_form']}'")
-                if pending.get("accent_fix"):
-                    st.warning(f"✍️ Ojo con la tilde: se escribe **{pending['accent_fix']}**.")
                 if pending.get("hinted"):
-                    st.caption("💡 Con pista — volverá a salir en el repaso espaciado.")
+                    st.caption("💡 You used a hint, so this will come back in spaced review.")
             else:
                 # Green is right, yellow is right but for a missing accent, red is wrong.
                 # Yellow still counts as a miss (the accent can change the word).
@@ -1847,7 +1879,7 @@ def run_drill(module_type="imperativo", duration_seconds=None):
                 if pending.get("explanation"):
                     st.info(f"💡 {pending['explanation']}")
             if pending.get("ai_unavailable"):
-                st.caption("(No se pudo consultar a Claude; solo se comparó con la respuesta modelo.)")
+                st.caption("(Couldn't reach Claude, so your answer was only compared with the model answer.)")
 
             if st.button("➡️ Continuar", **FULL_WIDTH):
                 st.session_state.pending_feedback = None
@@ -1886,7 +1918,7 @@ def run_drill(module_type="imperativo", duration_seconds=None):
         if submitted and not user_answer.strip():
             # An accidental Enter on an empty box is not an answer; "No sé" is
             # how to give up on a question.
-            st.warning("Escribe o elige una respuesta primero (o pulsa 🤷 No sé).")
+            st.warning("Write or choose an answer first, or press 🤷 No sé.")
         elif submitted:
             is_correct, matched_form, needs_accent_fix = check_answer(user_answer, item)
             # A missing accent can be a different word or tense (hablo / habló),
@@ -1899,6 +1931,9 @@ def run_drill(module_type="imperativo", duration_seconds=None):
                 unavailable = review is None
                 if review:
                     is_correct = review["correct"]
+                    if is_correct and review.get("accent_fix"):
+                        # Right Spanish, wrong accents: the same yellow miss the exact match gives.
+                        is_correct, matched_form, needs_accent_fix = False, review["accent_fix"], True
             _record_answer(item, user_answer, is_correct, hinted=hint_level > 0,
                            accent_fix=matched_form if needs_accent_fix else None,
                            ai_review=review, ai_unavailable=unavailable)

@@ -46,6 +46,19 @@ MODULES = {
     "cognados": {"file": "cognates.json", "key": "cognates",
                  "label": "🔤 Cognados (-ción, -mente, -dad…)",
                  "mix": {"translate": 12, "classify": 3}},
+    # B1 -> B2 topics beyond the 90 Language Transfer tracks (no tracks mapped).
+    "subj_imperfecto": {"file": "subjunctive_imperfect.json", "key": "subjunctive_imperfect",
+                        "label": "🌙 Subjuntivo imperfecto (quería que vinieras)",
+                        "mix": {"fill_in": 9, "translate": 4, "correct": 2}},
+    "estilo_indirecto": {"file": "reported_speech.json", "key": "reported_speech",
+                         "label": "💬 Estilo indirecto (dijo que…)",
+                         "mix": {"fill_in": 10, "translate": 4, "classify": 3}},
+    "conectores": {"file": "connectors.json", "key": "connectors",
+                   "label": "🔗 Conectores (sin embargo, aunque, ya que)",
+                   "mix": {"fill_in": 10, "translate": 3, "classify": 3}},
+    "pasiva_ser": {"file": "passive_ser.json", "key": "passive_ser",
+                   "label": "📰 Pasiva con ser (fue construido por)",
+                   "mix": {"fill_in": 9, "translate": 4, "correct": 2}},
 }
 BLANK = re.compile(r"___(\s*\([^)]*\))?")
 
