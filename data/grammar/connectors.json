@@ -1,6 +1,7 @@
 {
   "connectors": {
     "source": "claude-draft: written for the app, not from the lessons; check it against your tutor's explanations. Discourse connectors for B2 writing and speaking.",
+    "show_english": true,
     "overview": "Los conectores unen ideas y dicen cómo se relacionan: contraste (sin embargo, en cambio), causa (porque, ya que), consecuencia (por eso, por lo tanto), adición (además), concesión (aunque, a pesar de que) y finalidad (para que). Fíjate en el modo: porque, ya que y por eso van con indicativo; para que, a menos que y con tal de que piden subjuntivo; aunque y a pesar de que llevan indicativo para un hecho y subjuntivo para algo hipotético o desconocido. Varios conectores son casi sinónimos, pero cambian el registro: no obstante y por consiguiente son más formales que pero y así que.",
     "uses": [
       {
@@ -188,9 +189,9 @@
         "note": "Mismo sujeto: para + infinitivo."
       },
       {
-        "sentence": "Llegamos tarde ___ el tráfico.",
+        "sentence": "Llegamos tarde ___ la lluvia.",
         "answer": "debido a",
-        "english": "We arrived late because of the traffic.",
+        "english": "We arrived late because of the rain.",
         "also_accepted": [
           "a causa de",
           "por culpa de",

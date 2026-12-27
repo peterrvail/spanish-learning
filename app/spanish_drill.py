@@ -56,6 +56,14 @@ def _secret(name):
 progress.configure(_secret("TURSO_DATABASE_URL"), _secret("TURSO_AUTH_TOKEN"))
 
 
+def _browser_timezone():
+    """The learner's time zone ("America/New_York"), or None if unknown."""
+    try:
+        return st.context.timezone
+    except Exception:
+        return None
+
+
 def _due_count():
     """Cards due for review. With a hosted database the count is a network
     call, and the menu asks for it on every rerun, so it is kept for the
@@ -437,11 +445,18 @@ def _expand_segment(seg):
     literal forms it represents. Handles three shapes seen in the data:
     - masculine/a shorthand: 'cansado/a' -> ['cansado', 'cansada'],
       'controlador/a' -> ['controlador', 'controladora']
-    - a reflexive suffix glued on: 'cortar(se)' -> ['cortarse']
+    - an optional reflexive suffix: 'cortar(se)' -> ['cortarse', 'cortar'] (the
+      vocabulary's own convention: the verb is used both ways)
     - a bare-slash alternate with no spaces: 'el apartamento/piso' -> both
-    Anything else has a trailing descriptive parenthetical stripped, e.g.
-    'el centro (de la ciudad)' -> ['el centro']."""
+    A trailing parenthetical is optional: 'el centro (de la ciudad)' and
+    'participar (en)' are right with or without it. One that isn't plain words
+    ('hace (+ time)') is a note, not part of the answer."""
     seg = seg.strip()
+    m = re.match(r"^(.*\S)\s+\(([^()]*)\)$", seg)
+    if m:
+        base, extra = _expand_segment(m.group(1)), m.group(2).strip()
+        plain_words = re.fullmatch(r"[^\W\d_]+(?: [^\W\d_]+)*", extra)
+        return base + ([f"{form} {extra}" for form in base] if plain_words else [])
     m = re.match(r"^(el|la|los|las|un|una)/(el|la|los|las|un|una) (.+)$", seg)  # el/la estudiante
     if m:
         return [f"{m.group(1)} {m.group(3)}", f"{m.group(2)} {m.group(3)}"]
@@ -453,7 +468,8 @@ def _expand_segment(seg):
         return [before + masc + end, fem_before + _feminine(masc) + end]
     m = re.match(r"^(\S+)\(se\)$", seg)
     if m:
-        return [m.group(1) + "se"]
+        # Reflexive first: the first form identifies the review card, so it must not change.
+        return [m.group(1) + "se", m.group(1)]
     if "/" in seg:
         return [p.strip() for p in seg.split("/") if p.strip()]
     seg = re.sub(r"\s*\([^)]*\)\s*$", "", seg).strip()
@@ -463,7 +479,7 @@ def split_alternates(raw):
     """Turn a vocab/grammar 'spanish' field into every form that should count
     as a correct answer, e.g. 'el esposo / la esposa' -> both genders,
     'gruñón / gruñona' -> both, 'aquí / acá' -> both, 'al lado (mío)' ->
-    just 'al lado'. The first form returned is the canonical one to display."""
+    with and without 'mío'. The first form returned is the canonical one to display."""
     if not raw:
         return [raw]
     segments = [s.strip() for s in raw.split(" / ") if s.strip()] or [raw.strip()]
@@ -2771,7 +2787,7 @@ def run_progreso():
     daily volume, where cards sit in the Leitner boxes, and per-topic accuracy
     with the weakest topics first."""
     st.title("📈 Mi progreso")
-    data = progress.stats()
+    data = progress.stats(tz=_browser_timezone())
     # First, and even when empty: an empty log is exactly when a restore is needed.
     _render_backup(empty=not data or not data["total"])
     if data is None:

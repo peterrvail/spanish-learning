@@ -10,7 +10,8 @@ import hashlib
 import json
 import os
 from collections import OrderedDict
-from datetime import datetime, timedelta
+from datetime import datetime, timedelta, timezone
+from zoneinfo import ZoneInfo
 
 from store import SqliteStore, StoreError, TursoStore
 
@@ -226,6 +227,20 @@ def _write(statements):
     return False
 
 
+def _utcnow():
+    """The time every record is stored in: UTC without an offset, whichever
+    machine the app runs on, since they can share one hosted database."""
+    return datetime.now(timezone.utc).replace(tzinfo=None)
+
+
+def _local(moment, tz):
+    """A stored (UTC) time on the learner's clock; unchanged without a usable zone."""
+    try:
+        return moment.replace(tzinfo=timezone.utc).astimezone(ZoneInfo(tz)) if tz else moment
+    except (KeyError, ValueError, OSError):  # unknown zone, or no zone data on this machine
+        return moment
+
+
 def card_key(item):
     raw = f"{item.get('prompt', '')}|{item['target_form']}"
     return hashlib.sha1(raw.encode("utf-8")).hexdigest()
@@ -242,7 +257,7 @@ def record_attempt(item, is_correct, module=None, now=None, typed_answer=None, e
 
     One round trip: the Leitner step (see next_state) is done in the UPDATE
     itself, so a hosted database doesn't need a read before every write."""
-    now = now or datetime.now()
+    now = now or _utcnow()
     module = module or item.get("module")
     correct = int(bool(is_correct))
     key = card_key(item)
@@ -276,7 +291,7 @@ def record_attempt(item, is_correct, module=None, now=None, typed_answer=None, e
 
 def due_items(limit=20, now=None):
     """Items that were missed at some point and are due for review, worst box first."""
-    now = now or datetime.now()
+    now = now or _utcnow()
     rows = _run(lambda s: s.query(
         "SELECT item_json FROM cards WHERE misses > 0 AND due <= ? ORDER BY box ASC, due ASC LIMIT ?",
         (now.isoformat(), limit)), [])
@@ -285,13 +300,13 @@ def due_items(limit=20, now=None):
 
 def due_keys(now=None):
     """card_key()s of every card due for review (missed and not yet relearned)."""
-    now = now or datetime.now()
+    now = now or _utcnow()
     rows = _run(lambda s: s.query("SELECT key FROM cards WHERE misses > 0 AND due <= ?", (now.isoformat(),)), [])
     return {r["key"] for r in rows}
 
 
 def due_count(now=None):
-    now = now or datetime.now()
+    now = now or _utcnow()
     rows = _run(lambda s: s.query("SELECT COUNT(*) AS n FROM cards WHERE misses > 0 AND due <= ?",
                                   (now.isoformat(),)), [])
     return rows[0]["n"] if rows else 0
@@ -325,11 +340,13 @@ def streak_days(days, today):
     return count
 
 
-def stats(now=None, window_days=14):
+def stats(now=None, window_days=14, tz=None):
     """Everything the progress page shows, from the attempt log and cards.
-    Returns None when the log can't be read."""
-    now = now or datetime.now()
-    today = now.date()
+    `tz` is the learner's time zone name: days (streak, daily chart) are
+    theirs, not the server's, or an evening's practice would count as the
+    next day. Returns None when the log can't be read."""
+    now = now or _utcnow()
+    today = _local(now, tz).date()
 
     def read(s):
         return (s.query("SELECT ts, module, is_correct FROM attempts"),
@@ -346,7 +363,7 @@ def stats(now=None, window_days=14):
     for row in rows:
         module, ok = row["module"], row["is_correct"]
         try:
-            day = datetime.fromisoformat(row["ts"]).date()
+            day = _local(datetime.fromisoformat(row["ts"]), tz).date()
         except (TypeError, ValueError):
             continue  # an unreadable row must not take the whole page down
         per_day[day] = per_day.get(day, 0) + 1
@@ -398,7 +415,7 @@ BACKUP_VERSION = 2
 def export_backup(extra=None, now=None):
     """Everything in the progress database as a JSON-safe dict (plus any
     `extra` fields)."""
-    now = now or datetime.now()
+    now = now or _utcnow()
 
     def read(s):
         return (s.query(f"SELECT {', '.join(_ATTEMPT_COLUMNS)} FROM attempts ORDER BY id"),

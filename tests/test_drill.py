@@ -1645,3 +1645,58 @@ def test_a_damaged_queue_file_is_ignored(turso, monkeypatch, tmp_path):
     monkeypatch.setattr(progress, "_restored", False)
     (tmp_path / "unsent_writes.json").write_text('[[["INSERT INTO lt_done (track) VALUES (?)", [9]]]]')
     assert progress.unsent_count() == 1 and progress.due_count() == 0 and progress.lt_done() == {9}
+
+
+@pytest.mark.parametrize("raw,expected", [
+    ("comer(se)", ["comerse", "comer"]),
+    ("participar (en)", ["participar", "participar en"]),
+    ("el maestro (de obra)", ["el maestro", "el maestro de obra"]),
+    ("estar acostumbrado/a (a)", ["estar acostumbrado", "estar acostumbrada",
+                                  "estar acostumbrado a", "estar acostumbrada a"]),
+    ("hace (+ time)", ["hace"]),                                   # a note, not an answer
+])
+def test_optional_parts_are_accepted_with_and_without(raw, expected):
+    assert sd.split_alternates(raw) == expected
+
+
+def test_verb_flashcards_accept_the_plain_and_the_reflexive_verb():
+    card = next(c for c in flashcards.load_cards() if c["spanish"] == "comer(se)")
+    quiz = flashcards.quiz_item(card, sd.split_alternates)
+    assert sd.check_answer("comer", quiz)[0] and sd.check_answer("comerse", quiz)[0]
+
+
+def test_streak_and_days_follow_the_learners_clock(db):
+    # New York, practising Mon 10:00, Tue 21:00 and Wed 21:00; stored in UTC, where the last two are the next day.
+    for utc in (datetime(2026, 12, 7, 15), datetime(2026, 12, 9, 2), datetime(2026, 12, 10, 2)):
+        progress.record_attempt(item("fui"), True, now=utc)
+    now = datetime(2026, 12, 10, 2, 30)
+    assert progress.stats(now=now)["streak"] == 2                                  # what the server's days say
+    local = progress.stats(now=now, tz="America/New_York")
+    assert local["streak"] == 3
+    assert [n for _, n in local["daily"][-3:]] == [1, 1, 1] and str(local["daily"][-1][0]) == "2026-12-09"
+    assert progress.stats(now=now, tz="Not/AZone")["streak"] == 2                  # unknown zone: no crash
+
+
+def test_attempts_are_stored_in_utc(db):
+    from datetime import timezone
+    progress.record_attempt(item("fui"), True)
+    stored = datetime.fromisoformat(progress.export_backup()["attempts"][0]["ts"])
+    assert stored.tzinfo is None and abs(datetime.now(timezone.utc).replace(tzinfo=None) - stored) < timedelta(minutes=1)
+
+
+def test_connector_questions_show_what_the_sentence_means():
+    data = {x["sentence"]: x for x in pattern_modules.load("conectores")["fill_in"]}
+    fill_ins = [i for i in pattern_modules.items("conectores") if i["exercise_type"] == "conectores_fill_in"]
+    assert fill_ins and all(any(s in i["prompt"] and f"({x['english']})" in i["prompt"] for s, x in data.items())
+                            for i in fill_ins)
+    other = [i for i in pattern_modules.items("pasiva_ser") if i["exercise_type"] == "pasiva_ser_fill_in"]
+    english = [x["english"] for x in pattern_modules.load("pasiva_ser")["fill_in"]]
+    assert not any(e in i["prompt"] for e in english for i in other)               # only where a module asks for it
+
+
+def test_data_check_catches_missing_contractions(tmp_path):
+    import json as _json
+    doc = _json.load(open(os.path.join(pattern_modules.GRAMMAR_DIR, "connectors.json"), encoding="utf-8"))
+    doc["connectors"]["fill_in"][0] = {"sentence": "Llegamos tarde ___ el tráfico.", "answer": "debido a", "english": "x"}
+    (tmp_path / "connectors.json").write_text(_json.dumps(doc), encoding="utf-8")
+    assert any("contract" in p for p in pattern_modules.validate("conectores", str(tmp_path)))
