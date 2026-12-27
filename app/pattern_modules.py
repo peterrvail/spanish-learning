@@ -11,6 +11,7 @@ clauses, cognates). Each module is a JSON file in data/grammar/ with:
     "fill_in":   [{"sentence": "A mí ___ (olvidar) las llaves.", "answer": "se me olvidaron",
                    "english": "I forgot the keys.", "note": "optional"}],
     "translate": [{"english": "...", "spanish": "...", "also_accepted": ["..."]}],
+    "show_english": true,   (optional: show a fill-in's meaning, when several answers fit the Spanish alone)
     "classify":  [{"sentence": "...", "answer": "one of labels"}],   "labels": ["...", "..."],
     "correct":   [{"wrong": "...", "right": "...", "why": "...", "also_accepted": []}]
   }
@@ -92,7 +93,8 @@ def items(module, rng=random, grammar_dir=GRAMMAR_DIR):
         for x in rng.sample(pool, min(n, len(pool))):
             if kind == "fill_in":
                 note = f" ({x['note']})" if x.get("note") else ""
-                add(f"{instructions.get('fill_in', 'Completa')}: {x['sentence']}", x["answer"], kind,
+                meaning = f" ({x['english']})" if d.get("show_english") else ""
+                add(f"{instructions.get('fill_in', 'Completa')}: {x['sentence']}{meaning}", x["answer"], kind,
                     f"{fill_blank(x['sentence'], x['answer'])} — {x['english']}{note}", x.get("also_accepted", []))
             elif kind == "translate":
                 add(f"Translate to Spanish: {x['english']}", x["spanish"], kind,
@@ -142,6 +144,8 @@ def validate(module, grammar_dir=GRAMMAR_DIR):
                 problems.append(f"{where}: duplicate {text!r}")
             seen.add(text)
             if kind == "fill_in":
+                if re.search(r"\b(a|de) el\b", fill_blank(x.get("sentence", ""), str(x.get("answer", "")))):
+                    problems.append(f"{where}: 'a el' / 'de el' must contract to al / del")
                 if len(BLANK.findall(x.get("sentence", ""))) != 1 or x["sentence"].count("___") != 1:
                     problems.append(f"{where}: sentence needs exactly one ___")
                 for k in ("answer", "english"):
